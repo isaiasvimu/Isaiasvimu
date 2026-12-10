@@ -1,0 +1,2461 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISAIAS,VIMU — Vídeos & Músicas</title>
+    <!-- Ícone Oficial SVG (Favicon & App Icon) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='ivGrad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FF8A00'/%3E%3Cstop offset='100%25' stop-color='%23FF4D00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='32' fill='url(%23ivGrad)'/%3E%3Crect x='22' y='48' width='8' height='32' rx='4' fill='%23FFFFFF' opacity='0.85'/%3E%3Crect x='34' y='38' width='8' height='52' rx='4' fill='%23FFFFFF'/%3E%3Cpath d='M50 36 L96 64 L50 92 Z' fill='%23FFFFFF'/%3E%3Ccircle cx='102' cy='30' r='6' fill='%23FFF7ED'/%3E%3C/svg%3E">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#FFF7ED',
+                            100: '#FFEDD5',
+                            200: '#FED7AA',
+                            300: '#FDBA74',
+                            400: '#FB923C',
+                            500: '#FF6B00', // Laranja principal vibrante
+                            600: '#EA580C',
+                            700: '#C2410C',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+      html, body { width:100%; max-width:100%; overflow-x:hidden; }
+      img, video, audio { max-width:100%; }
+      @media (max-width: 480px) {
+        #app-screen > header > div:first-child { min-height:58px; padding-left:10px; padding-right:10px; gap:7px; }
+        #app-screen header .w-11.h-11 { width:38px; height:38px; }
+        #app-screen header .text-lg { font-size:15px; }
+        #app-screen header .text-\[9px\] { font-size:8px; }
+        #app-screen header button { flex-shrink:0; }
+        #app-screen header input[type="search"] { min-width:0; font-size:13px; }
+        #app-screen header button[aria-label="Pesquisar"] { min-width:42px; padding-left:12px; padding-right:12px; }
+        #app-screen header button[onclick="openSettingsModal()"] { padding:8px; }
+        #app-screen header button[onclick="openManagerModal()"] { padding:8px; }
+        #app-screen main { padding-left:11px; padding-right:11px; padding-top:14px; }
+        #profile-cover-img { object-position:center; }
+        #app-screen main > section:first-child { border-radius:20px; margin-bottom:18px; }
+        #app-screen main > section:first-child .relative.h-32 { height:112px; }
+        #app-screen main > section:first-child .p-4 { padding:12px; }
+        #bio-card-avatar { width:68px; height:68px; }
+        #bio-card-name { font-size:17px; }
+        #bio-card-text { font-size:12px; line-height:1.45; }
+        #app-screen main .grid { gap:12px; }
+        #media-grid > div { border-radius:16px; }
+        #media-grid > div > div:last-child { padding:12px; }
+        #app-screen main .mb-6 { margin-bottom:16px; }
+        #audio-player-bar { padding:9px 10px calc(9px + env(safe-area-inset-bottom)); }
+        #audio-player-bar > div:first-child { gap:8px; }
+        #audio-player-bar #audio-cover { width:42px; height:42px; }
+        #audio-player-bar .w-10.h-10 { width:36px; height:36px; }
+        #audio-player-bar button { font-size:11px; }
+        #audio-player-bar #audio-volume { width:76px; }
+        #auth-screen { padding:12px; }
+        #auth-screen > div { padding:20px 16px; border-radius:22px; }
+      }
+    </style>
+
+
+    <style id="iv-youtube-inspired-theme">
+      #app-screen{background:#f9f9f9!important;color:#0f0f0f!important;display:block!important;padding-bottom:110px!important}
+      #app-screen>header{height:auto;background:rgba(255,255,255,.97)!important;border-bottom:1px solid #e5e5e5!important;box-shadow:none!important}
+      #app-screen>header>div:first-child{max-width:none!important;height:64px!important;padding:0 24px!important}
+      #app-screen>header .max-w-7xl{max-width:none!important}
+      #app-screen>header .bg-gradient-to-br{width:34px!important;height:34px!important;border-radius:10px!important;box-shadow:none!important}
+      #app-screen>header .text-lg.sm\:text-xl{font-size:18px!important}
+      #app-screen>header input[type=search]{background:#fff!important;border:1px solid #c6c6c6!important;border-radius:24px 0 0 24px!important;height:42px}
+      #app-screen>header button[aria-label="Pesquisar"]{height:42px;border-radius:0 24px 24px 0!important;background:#f8f8f8!important;color:#222!important;border:1px solid #c6c6c6!important;box-shadow:none!important}
+      #app-screen>header button[onclick="openUploadModal()"]{background:#f2f2f2!important;color:#111!important;box-shadow:none!important;border-radius:22px!important}
+      #app-screen>header button[onclick="openManagerModal()"],#app-screen>header button[onclick="openMonetizationModal()"],#app-screen>header button[onclick="openSettingsModal()"]{background:transparent!important;color:#333!important}
+      #iv-side-nav{position:fixed;z-index:25;left:0;top:64px;bottom:0;width:224px;background:#fff;padding:12px 10px;overflow-y:auto;border-right:1px solid #eee}
+      .iv-nav-item{width:100%;display:flex;align-items:center;gap:22px;padding:11px 14px;border:0;border-radius:10px;background:transparent;color:#222;text-align:left;font-size:14px;font-weight:500;margin:2px 0;cursor:pointer}
+      .iv-nav-item i{width:22px;text-align:center;font-size:18px;color:#333}
+      .iv-nav-item:hover,.iv-nav-item.active{background:#f2f2f2}
+      .iv-nav-item.active{font-weight:700}
+      .iv-nav-divider,.iv-menu-divider{height:1px;background:#e5e5e5;margin:12px 4px}
+      .iv-nav-heading{font-size:13px;font-weight:700;color:#333;padding:8px 14px 3px}
+      .iv-nav-note{padding:12px 14px;color:#606060;font-size:12px;line-height:1.6}
+      #app-screen>main{max-width:none!important;width:auto!important;margin-left:224px!important;padding:18px 28px 30px!important}
+      #app-screen main>section:first-child{display:none}
+      #app-screen main .flex.flex-wrap.items-center.justify-between.gap-3.mb-6{position:sticky;top:64px;z-index:20;background:#f9f9f9;padding:4px 0 12px;margin:0 0 16px!important}
+      #filter-all,#filter-video,#filter-music{border:0!important;border-radius:8px!important;padding:8px 16px!important;background:#eee!important;color:#222!important;box-shadow:none!important;font-weight:600!important}
+      #filter-all.bg-brand-500,#filter-video.bg-brand-500,#filter-music.bg-brand-500{background:#0f0f0f!important;color:#fff!important}
+      #media-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:28px 18px!important}
+      #media-grid>div{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+      #media-grid>div>div:first-child{border-radius:12px!important;overflow:hidden!important}
+      #media-grid>div>div:last-child{padding:10px 2px!important}
+      #media-grid img{transition:transform .2s ease}
+      #media-grid>div:hover img{transform:scale(1.025)}
+      .iv-account-wrap{position:relative}
+      .iv-account-menu{position:absolute;right:0;top:48px;width:290px;background:#fff;border:1px solid #e5e5e5;border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.18);padding:8px;z-index:60;color:#222}
+      .iv-account-top{display:flex;gap:12px;align-items:center;padding:12px;border-bottom:1px solid #eee;margin-bottom:6px}
+      .iv-account-top img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+      .iv-account-top strong,.iv-account-top small{display:block}.iv-account-top strong{font-size:14px}.iv-account-top small{font-size:12px;color:#666;margin-top:3px}
+      .iv-account-menu>button{width:100%;display:flex;align-items:center;gap:14px;padding:11px 12px;border:0;background:#fff;border-radius:9px;text-align:left;color:#222;font-size:13px;cursor:pointer}
+      .iv-account-menu>button:hover{background:#f2f2f2}
+      .iv-account-menu>button i{width:18px;color:#555}
+      @media(max-width:900px){#media-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#iv-side-nav{width:190px}#app-screen>main{margin-left:190px!important;padding-left:18px!important;padding-right:18px!important}}
+      @media(max-width:640px){#iv-side-nav{display:none}#app-screen>main{margin-left:0!important;padding:12px!important}#app-screen>header>div:first-child{padding:0 12px!important;height:58px!important}#app-screen>header .hidden.md\:flex{display:none!important}#app-screen>header .md\:hidden{display:flex!important;padding:0 12px 10px!important}#media-grid{grid-template-columns:1fr!important;gap:22px!important}#app-screen main .flex.flex-wrap.items-center.justify-between.gap-3.mb-6{top:58px;overflow-x:auto}#app-screen>header .iv-account-menu{right:-4px;width:min(290px,calc(100vw - 24px))}}
+    </style>
+
+</head>
+<body class="bg-white text-gray-900 font-sans antialiased selection:bg-brand-500 selection:text-white overflow-x-hidden">
+
+    <!-- ==================== NOTIFICAÇÃO TOAST ==================== -->
+    <div id="toast-box" class="fixed top-5 right-5 z-50 hidden transform transition-all duration-300">
+        <div class="bg-gray-900 text-white px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 border-l-4 border-brand-500">
+            <i class="fa-solid fa-circle-check text-brand-500 text-lg"></i>
+            <span id="toast-message" class="text-sm font-medium">Mensagem</span>
+        </div>
+    </div>
+
+    <!-- ==================== ECRÃ 1: AUTENTICAÇÃO (LOGIN / CRIAR CONTA) ==================== -->
+    <section id="auth-screen" class="min-h-screen flex flex-col justify-center items-center bg-gradient-to-br from-white via-brand-50 to-orange-100 p-4">
+        <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-orange-100 p-6 sm:p-8">
+            <!-- Logo e Ícone Oficial ISAIAS,VIMU -->
+            <div class="flex flex-col items-center text-center mb-6">
+                <div class="w-24 h-24 rounded-[28px] bg-gradient-to-br from-brand-400 via-brand-500 to-brand-600 flex items-center justify-center shadow-2xl shadow-brand-500/35 mb-4 p-2.5 ring-4 ring-orange-100">
+                    <svg viewBox="0 0 128 128" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Ondas Sonoras (MÚSICA) -->
+                        <rect x="20" y="48" width="8" height="32" rx="4" fill="#FFFFFF" opacity="0.85"/>
+                        <rect x="33" y="36" width="8" height="56" rx="4" fill="#FFFFFF"/>
+                        <!-- Símbolo Play (VÍDEO) -->
+                        <path d="M50 35 L98 64 L50 93 Z" fill="#FFFFFF"/>
+                        <!-- Ponto Destaque 4K -->
+                        <circle cx="102" cy="28" r="6" fill="#FFF7ED"/>
+                    </svg>
+                </div>
+                <div class="inline-flex items-center gap-1.5">
+                    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900">
+                        ISAIAS<span class="text-brand-500">,VIMU</span>
+                    </h1>
+                </div>
+                <span class="mt-1 px-3 py-0.5 rounded-full bg-brand-50 text-brand-600 text-[10px] font-extrabold uppercase tracking-widest border border-brand-200">
+                    VIDEO &amp; MUSIC STUDIO
+                </span>
+                <p class="text-sm text-gray-500 mt-2" data-i18n="app_tagline">Vídeos em Alta Definição e Músicas sem Limites</p>
+            </div>
+
+            <!-- Seletor Rápido de Idioma no Login -->
+            <div class="flex justify-center gap-2 mb-6">
+                <button type="button" onclick="changeAppLanguage('pt')" class="px-3 py-1 rounded-full text-xs font-semibold border border-brand-200 text-brand-600 hover:bg-brand-50 transition">🇵🇹 Português</button>
+                <button type="button" onclick="changeAppLanguage('en')" class="px-3 py-1 rounded-full text-xs font-semibold border border-brand-200 text-brand-600 hover:bg-brand-50 transition">🇺🇸 English</button>
+            </div>
+
+            <!-- Abas: Iniciar Sessão / Criar Conta -->
+            <div class="flex bg-gray-100 p-1 rounded-xl mb-6">
+                <button id="tab-login" type="button" onclick="switchAuthTab('login')" class="flex-1 py-2.5 text-sm font-semibold rounded-lg bg-white text-brand-500 shadow-sm transition" data-i18n="tab_login">
+                    Iniciar Sessão
+                </button>
+                <button id="tab-register" type="button" onclick="switchAuthTab('register')" class="flex-1 py-2.5 text-sm font-semibold rounded-lg text-gray-500 hover:text-gray-800 transition" data-i18n="tab_register">
+                    Criar Conta
+                </button>
+            </div>
+
+            <!-- Formulário: Iniciar Sessão -->
+            <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 uppercase mb-1" data-i18n="label_email">E-mail ou Telemóvel</label>
+                    <input id="login-email" type="text" required placeholder="exemplo@isaiasvimu.com" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 uppercase mb-1" data-i18n="label_password">Palavra-passe</label>
+                    <input id="login-password" type="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition text-sm">
+                    <div class="flex justify-end mt-1.5">
+                        <button type="button" onclick="openForgotPasswordModal()" class="text-xs font-semibold text-brand-600 hover:text-brand-700 transition" data-i18n="forgot_password_link">
+                            Esquecer senha?
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold shadow-lg shadow-brand-500/30 transition transform active:scale-95" data-i18n="btn_login">
+                    Entrar no ISAIAS,VIMU
+                </button>
+            </form>
+
+            <!-- Formulário: Criar Conta -->
+            <form id="register-form" onsubmit="handleRegister(event)" class="space-y-4 hidden">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 uppercase mb-1" data-i18n="label_fullname">Nome do Perfil</label>
+                    <input id="reg-name" type="text" required placeholder="Ex: Isaias Silva" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 uppercase mb-1" data-i18n="label_email">E-mail ou Telemóvel</label>
+                    <input id="reg-email" type="text" required placeholder="exemplo@isaiasvimu.com" class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 uppercase mb-1" data-i18n="label_password">Palavra-passe</label>
+                    <div class="relative">
+                        <input id="reg-password" type="password" required minlength="6" autocomplete="new-password" placeholder="••••••••" class="w-full px-4 py-3 pr-16 rounded-xl border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition text-sm">
+                        <button type="button" onclick="toggleRegisterPassword('reg-password', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-brand-600" aria-label="Mostrar palavra-passe">Mostrar</button>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 uppercase mb-1" data-i18n="label_confirm_password">Confirmar palavra-passe</label>
+                    <div class="relative">
+                        <input id="reg-confirm-password" type="password" required minlength="6" autocomplete="new-password" placeholder="••••••••" class="w-full px-4 py-3 pr-16 rounded-xl border border-gray-200 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 outline-none transition text-sm">
+                        <button type="button" onclick="toggleRegisterPassword('reg-confirm-password', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-brand-600" aria-label="Mostrar confirmação da palavra-passe">Mostrar</button>
+                    </div>
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold shadow-lg shadow-brand-500/30 transition transform active:scale-95" data-i18n="btn_register">
+                    Criar Minha Conta
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ==================== ECRÃ 2: APLICAÇÃO PRINCIPAL ==================== -->
+    <div id="app-screen" class="hidden min-h-screen flex flex-col bg-gray-50/60 pb-28">
+        <!-- Barra Superior (Header) -->
+        <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-orange-100 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+                <!-- Logo Oficial no Cabeçalho -->
+                <div class="flex items-center gap-2.5 cursor-pointer shrink-0 group" onclick="setFilter('all')">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-400 via-brand-500 to-brand-600 flex items-center justify-center shadow-md shadow-brand-500/30 p-1.5 group-hover:scale-105 transition">
+                        <svg viewBox="0 0 128 128" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="20" y="48" width="8" height="32" rx="4" fill="#FFFFFF" opacity="0.85"/>
+                            <rect x="33" y="36" width="8" height="56" rx="4" fill="#FFFFFF"/>
+                            <path d="M50 35 L98 64 L50 93 Z" fill="#FFFFFF"/>
+                            <circle cx="102" cy="28" r="6" fill="#FFF7ED"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col leading-none">
+                        <span class="text-lg sm:text-xl font-extrabold tracking-tight text-gray-900">
+                            ISAIAS<span class="text-brand-500">,VIMU</span>
+                        </span>
+                        <span class="text-[9px] font-bold tracking-widest text-brand-500 uppercase mt-0.5">4K VIDEO • AUDIO</span>
+                    </div>
+                </div>
+
+                <!-- Barra de Pesquisa + Botão Next (Desktop) -->
+                <div class="hidden md:flex flex-1 max-w-xl items-center gap-2">
+                    <div class="relative flex-1">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                        <input id="search-input" type="search" oninput="handleSearch(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();submitSearch('search-input')}" data-i18n-placeholder="search_placeholder" placeholder="Pesquisar vídeos, clipes ou músicas..." class="w-full pl-10 pr-4 py-2 rounded-full bg-gray-100 border border-transparent focus:bg-white focus:border-brand-500 outline-none text-sm transition">
+                    </div>
+                    <button type="button" onclick="submitSearch('search-input')" aria-label="Pesquisar" class="shrink-0 px-4 py-2 rounded-full bg-brand-500 hover:bg-brand-600 text-white text-sm font-bold shadow-sm"><i class="fa-solid fa-magnifying-glass"></i><span class="ml-1">Pesquisar</span></button>
+                </div>
+
+                <!-- Ações do Utilizador -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Botão Upload -->
+                    <button type="button" onclick="openUploadModal()" class="flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-brand-500 hover:bg-brand-600 text-white text-xs sm:text-sm font-bold shadow-md shadow-brand-500/25 transition active:scale-95">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span data-i18n="btn_upload">Criar</span>
+                    </button>
+
+                    <!-- Botão Manager Profile -->
+                    <button type="button" onclick="openManagerModal()" class="p-2.5 rounded-full bg-orange-50 text-brand-600 hover:bg-brand-500 hover:text-white transition" title="Manager Profile">
+                        <i class="fa-solid fa-folder-open text-base"></i>
+                    </button>
+
+                    <!-- Botão Monetização -->
+                    <button type="button" onclick="openMonetizationModal()" class="p-2.5 rounded-full bg-green-50 text-green-700 hover:bg-green-600 hover:text-white transition" title="Monetização" aria-label="Monetização">
+                        <i class="fa-solid fa-chart-line text-base"></i>
+                    </button>
+
+                    <!-- Botão Definições -->
+                    <button type="button" onclick="openSettingsModal()" class="p-2.5 rounded-full bg-orange-50 text-brand-600 hover:bg-brand-500 hover:text-white transition" title="Definições">
+                        <i class="fa-solid fa-gear text-base"></i>
+                    </button>
+
+                    <!-- Avatar e Nome do Perfil -->
+                    <div class="iv-account-wrap">
+                    <button type="button" id="iv-account-trigger" onclick="ivToggleAccountMenu()" aria-expanded="false" class="flex items-center gap-2 pl-1 pr-2 py-1 rounded-full hover:bg-gray-100 transition">
+                        <img id="header-avatar" src="https://placehold.co/150x150/FF6B00/FFFFFF?text=IV" alt="Perfil" class="w-8 h-8 rounded-full object-cover border border-gray-200">
+                    </button>
+                    <div id="iv-account-menu" class="iv-account-menu hidden">
+                        <div class="iv-account-top"><img id="iv-menu-avatar" src="https://placehold.co/150x150/FF6B00/FFFFFF?text=IV" alt=""><div><strong id="iv-menu-name">A tua conta</strong><small id="iv-menu-handle">ISAIAS VIMU</small></div></div>
+                        <button type="button" onclick="ivShowChannel()"><i class="fa-regular fa-user"></i> O teu canal</button>
+                        <button type="button" onclick="openSettingsModal()"><i class="fa-solid fa-gear"></i> Definições</button>
+                        <button type="button" onclick="openMonetizationModal()"><i class="fa-solid fa-chart-line"></i> Monetização</button>
+                        <div class="iv-menu-divider"></div>
+                        <button type="button" onclick="handleLogout()"><i class="fa-solid fa-right-from-bracket"></i> Terminar sessão</button>
+                    </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pesquisa Mobile -->
+            <div class="md:hidden px-4 pb-3 flex items-center gap-2">
+                <div class="relative flex-1 min-w-0">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                    <input id="search-input-mobile" type="search" oninput="handleSearch(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();submitSearch('search-input-mobile')}" data-i18n-placeholder="search_placeholder" placeholder="Pesquisar vídeos, clipes ou músicas..." class="w-full pl-10 pr-3 py-2 rounded-full bg-gray-100 focus:bg-white focus:border-brand-500 border border-transparent outline-none text-sm">
+                </div>
+                <button type="button" onclick="submitSearch('search-input-mobile')" aria-label="Pesquisar" class="shrink-0 px-4 py-2 rounded-full bg-brand-500 hover:bg-brand-600 text-white text-sm font-bold"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+        </header>
+
+        <!-- Navegação lateral inspirada em plataformas de vídeo -->
+        <aside id="iv-side-nav" aria-label="Navegação principal">
+            <button type="button" class="iv-nav-item active" onclick="setFilter('all');ivSetNavActive(this)"><i class="fa-solid fa-house"></i><span>Início</span></button>
+            <button type="button" class="iv-nav-item" onclick="setFilter('video');ivSetNavActive(this)"><i class="fa-solid fa-circle-play"></i><span>Vídeos</span></button>
+            <button type="button" class="iv-nav-item" onclick="setFilter('music');ivSetNavActive(this)"><i class="fa-solid fa-music"></i><span>Música</span></button>
+            <div class="iv-nav-divider"></div>
+            <div class="iv-nav-heading">A tua conta</div>
+            <button type="button" class="iv-nav-item" onclick="ivShowChannel()"><i class="fa-regular fa-user"></i><span>O meu canal</span></button>
+            <button type="button" class="iv-nav-item" onclick="openManagerModal()"><i class="fa-solid fa-photo-film"></i><span>Os meus conteúdos</span></button>
+            <button type="button" class="iv-nav-item" onclick="openMonetizationModal()"><i class="fa-solid fa-chart-line"></i><span>Monetização</span></button>
+            <button type="button" class="iv-nav-item" onclick="openSettingsModal()"><i class="fa-solid fa-gear"></i><span>Definições</span></button>
+            <div class="iv-nav-divider"></div>
+            <div class="iv-nav-note">ISAIAS VIMU<br><small>Vídeos e música num só lugar</small></div>
+        </aside>
+
+        <!-- Conteúdo Principal -->
+        <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-6 flex-1">
+            <!-- Cartão Biográfico com Foto de Capa do Criador / Perfil -->
+            <section class="bg-white rounded-3xl overflow-hidden border border-orange-100 shadow-sm mb-6">
+                <!-- Banner / Foto de Capa -->
+                <div class="relative h-32 sm:h-44 w-full bg-gradient-to-r from-brand-600 via-brand-500 to-orange-400 overflow-hidden group">
+                    <img id="profile-cover-img" src="https://placehold.co/1200x360/FF6B00/FFFFFF?text=ISAIAS%2CVIMU+%E2%80%A2+4K+VIDEO+%26+AUDIO+STUDIO" alt="Foto de Capa" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"></div>
+                    <button type="button" onclick="openSettingsModal()" class="absolute top-3 right-3 px-3 py-1.5 rounded-full bg-black/50 hover:bg-brand-500 text-white text-xs font-bold backdrop-blur-sm transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-image"></i>
+                        <span data-i18n="change_cover_btn">Alterar Capa</span>
+                    </button>
+                </div>
+
+                <!-- Dados do Perfil e Biográfico -->
+                <div class="p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 -mt-10 sm:-mt-12 relative z-10">
+                    <div class="flex flex-col sm:flex-row items-start sm:items-end gap-3.5 min-w-0">
+                        <img id="bio-card-avatar" src="https://placehold.co/150x150/FF6B00/FFFFFF?text=IV" alt="Perfil" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border-4 border-white shadow-md shrink-0 bg-white">
+                        <div class="min-w-0 pt-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h2 id="bio-card-name" class="text-lg sm:text-xl font-extrabold text-gray-900 truncate">isaiascossa</h2>
+                                <span id="bio-card-handle" class="text-xs font-bold text-brand-600 bg-orange-50 px-2 py-0.5 rounded-md border border-orange-200">@isaiascossa</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-brand-50 text-brand-600 text-[10px] font-bold uppercase tracking-wider" data-i18n="bio_badge">Biográfico</span>
+                            </div>
+                            <p id="bio-card-text" class="text-xs sm:text-sm text-gray-600 mt-1 line-clamp-2">Criador oficial no ISAIAS,VIMU. Partilhando vídeos em 4K e músicas exclusivas.</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <button type="button" onclick="openManagerModal()" class="px-3.5 py-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-sliders"></i>
+                            <span data-i18n="manager_btn">Manager Profile</span>
+                        </button>
+                        <button type="button" onclick="openSettingsModal()" class="px-3.5 py-2 rounded-xl bg-brand-50 hover:bg-brand-500 text-brand-600 hover:text-white text-xs font-bold transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                            <span data-i18n="edit_bio_btn">Editar Bio</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Filtros de Categoria -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                <div class="flex items-center gap-2 overflow-x-auto pb-1">
+                    <button id="filter-all" type="button" onclick="setFilter('all')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-brand-500 text-white shadow-sm whitespace-nowrap transition" data-i18n="filter_all">
+                        Tudo
+                    </button>
+                    <button id="filter-video" type="button" onclick="setFilter('video')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white text-gray-600 border border-gray-200 hover:border-brand-300 whitespace-nowrap transition">
+                        <i class="fa-solid fa-film mr-1.5 text-brand-500"></i><span data-i18n="filter_videos">Vídeos & Clipes</span>
+                    </button>
+                    <button id="filter-music" type="button" onclick="setFilter('music')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white text-gray-600 border border-gray-200 hover:border-brand-300 whitespace-nowrap transition">
+                        <i class="fa-solid fa-music mr-1.5 text-brand-500"></i><span data-i18n="filter_music">Músicas & Áudio</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Título da Secção -->
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg sm:text-xl font-bold text-gray-900 flex items-center gap-2">
+                    <span class="w-2 h-6 rounded-full bg-brand-500 inline-block"></span>
+                    <span data-i18n="section_trending">Em Destaque</span>
+                </h2>
+                <span class="text-xs font-semibold text-brand-600 bg-brand-50 px-3 py-1 rounded-full">HD • 2K • 4K Ultra</span>
+            </div>
+
+            <!-- Grelha de Vídeos e Músicas -->
+            <div id="media-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Os cartões são injetados via JavaScript -->
+            </div>
+
+            <!-- Estado Vazio -->
+            <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-dashed border-gray-200 mt-4">
+                <div class="w-16 h-16 mx-auto rounded-full bg-brand-50 text-brand-500 flex items-center justify-center text-2xl mb-3">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <h3 class="text-base font-bold text-gray-800" data-i18n="empty_title">Nenhum conteúdo encontrado</h3>
+                <p class="text-sm text-gray-500 mt-1" data-i18n="empty_desc">Tenta pesquisar outro termo ou carrega o teu próprio vídeo ou música!</p>
+            </div>
+
+            <!-- Barra Inferior de Navegação: Anterior / Previous e Próximo / Next -->
+            <div class="mt-8 pt-6 border-t border-orange-100 flex items-center justify-center gap-4">
+                <button type="button" onclick="playPreviousFilteredItem()" class="px-5 py-2.5 rounded-2xl bg-white hover:bg-brand-50 text-gray-800 hover:text-brand-600 border border-gray-200 hover:border-brand-300 font-bold text-xs sm:text-sm flex items-center gap-2 shadow-sm transition active:scale-95">
+                    <i class="fa-solid fa-backward-step text-brand-500"></i>
+                    <span data-i18n="btn_previous">Anterior</span>
+                </button>
+                <button type="button" onclick="playNextFilteredItem()" class="px-5 py-2.5 rounded-2xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-md shadow-brand-500/25 transition active:scale-95">
+                    <span data-i18n="btn_next">Próximo</span>
+                    <i class="fa-solid fa-forward-step"></i>
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- ==================== MODAL LEITOR DE VÍDEO (COM FULL SCREEN, PREVIOUS & NEXT) ==================== -->
+    <div id="video-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-6">
+        <div class="bg-white w-full max-w-4xl rounded-3xl overflow-hidden shadow-2xl border border-orange-200">
+            <!-- Contentor do Vídeo (Alvo do Full Screen) -->
+            <div id="video-player-container" class="relative bg-black aspect-video flex items-center justify-center group">
+                <video id="active-video-player" controls playsinline ondblclick="toggleVideoFullscreen()" class="w-full h-full object-contain"></video>
+
+                <!-- Controlos Flutuantes Superiores no Vídeo -->
+                <div class="absolute top-3 right-3 z-20 flex items-center gap-2">
+                    <!-- Botão Ecrã Inteiro (Full Screen) -->
+                    <button id="fullscreen-overlay-btn" type="button" onclick="toggleVideoFullscreen()" class="px-3.5 py-2 rounded-full bg-brand-500/90 hover:bg-brand-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-lg transition backdrop-blur-sm">
+                        <i class="fa-solid fa-expand"></i>
+                        <span id="fs-btn-label" data-i18n="fullscreen_btn">Ecrã Inteiro</span>
+                    </button>
+
+                    <!-- Botão Fechar Vídeo -->
+                    <button type="button" onclick="closeVideoModal()" class="w-9 h-9 rounded-full bg-black/70 hover:bg-red-600 text-white flex items-center justify-center transition">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Barra Inferior do Leitor (Título, Qualidade, Próximo e Full Screen) -->
+            <div class="p-4 sm:p-5 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="min-w-0 flex-1">
+                    <h3 id="player-video-title" class="text-base sm:text-lg font-bold text-gray-900 truncate">Título do Vídeo</h3>
+                    <p id="player-video-author" class="text-xs text-gray-500 mt-0.5">Autor • Visualizações</p>
+                </div>
+
+                <!-- Controlos de Ação do Vídeo -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <!-- Seletor de Qualidade (HD / 2K / 4K) -->
+                    <div class="relative">
+                        <button type="button" onclick="toggleQualityMenu()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand-50 text-brand-600 font-bold text-xs border border-brand-200 hover:bg-brand-100 transition">
+                            <i class="fa-solid fa-sliders"></i>
+                            <span data-i18n="quality_label">Qualidade:</span>
+                            <span id="current-quality-label" class="bg-brand-500 text-white px-2 py-0.5 rounded-md">4K</span>
+                        </button>
+                        <div id="quality-dropdown" class="hidden absolute bottom-12 right-0 w-36 bg-white rounded-2xl shadow-xl border border-gray-100 py-1.5 z-30">
+                            <button type="button" onclick="changeVideoQuality('4K')" class="w-full text-left px-4 py-2 text-xs font-bold hover:bg-brand-50 text-gray-800 flex justify-between items-center">
+                                <span>4K 2160p</span><span class="text-brand-500">ULTRA</span>
+                            </button>
+                            <button type="button" onclick="changeVideoQuality('2K')" class="w-full text-left px-4 py-2 text-xs font-bold hover:bg-brand-50 text-gray-800 flex justify-between items-center">
+                                <span>2K 1440p</span><span class="text-brand-500">QHD</span>
+                            </button>
+                            <button type="button" onclick="changeVideoQuality('HD')" class="w-full text-left px-4 py-2 text-xs font-bold hover:bg-brand-50 text-gray-800 flex justify-between items-center">
+                                <span>HD 1080p</span><span class="text-gray-400">FHD</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Botão Ecrã Inteiro na Barra -->
+                    <button id="fullscreen-bottom-btn" type="button" onclick="toggleVideoFullscreen()" class="px-3.5 py-2 rounded-xl bg-gray-900 hover:bg-black text-white font-bold text-xs flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-expand"></i>
+                        <span data-i18n="fullscreen_btn">Ecrã Inteiro</span>
+                    </button>
+
+                    <!-- Botões Anterior (Previous) e Próximo (Next) em baixo no Vídeo -->
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="playPreviousFilteredItem()" class="px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-brand-50 text-gray-800 hover:text-brand-600 font-bold text-xs flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-backward-step"></i>
+                            <span data-i18n="btn_previous">Anterior</span>
+                        </button>
+                        <button type="button" onclick="playNextFilteredItem()" class="px-4 py-2 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition">
+                            <span data-i18n="btn_next">Próximo</span>
+                            <i class="fa-solid fa-forward-step"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MINI-PLAYER DE MÚSICA FIXO (COM PREVIOUS & NEXT EM BAIXO) ==================== -->
+    <div id="audio-player-bar" class="fixed bottom-0 inset-x-0 z-40 hidden bg-white border-t-2 border-brand-500 shadow-2xl px-4 py-3">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            <!-- Info da Música -->
+            <div class="flex items-center gap-3 w-full sm:w-1/3">
+                <img id="audio-cover" src="https://placehold.co/100x100/FF6B00/FFFFFF?text=MUSIC" alt="Capa" class="w-12 h-12 rounded-xl object-cover shadow-md">
+                <div class="min-w-0 flex-1">
+                    <h4 id="audio-title" class="text-sm font-bold text-gray-900 truncate">Nome da Música</h4>
+                    <p id="audio-author" class="text-xs text-brand-600 font-medium truncate">isaiascossa • Publicado em 29 Nov 2026</p>
+                </div>
+                <button type="button" onclick="closeAudioPlayer()" class="sm:hidden text-gray-400 hover:text-gray-700 p-2">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Controlos Centrais -->
+            <div class="flex flex-col items-center w-full sm:w-1/3 gap-1">
+                <div class="flex items-center gap-3">
+                    <button type="button" onclick="playPreviousFilteredItem()" class="px-3 py-1.5 rounded-full bg-gray-100 hover:bg-brand-50 text-gray-700 hover:text-brand-600 text-xs font-bold flex items-center gap-1.5 transition" title="Anterior / Previous">
+                        <i class="fa-solid fa-backward-step"></i>
+                        <span data-i18n="btn_previous">Anterior</span>
+                    </button>
+                    <button type="button" id="audio-repeat-btn" onclick="toggleAudioRepeat()" class="px-2.5 py-2 rounded-full bg-gray-100 text-gray-500 hover:text-brand-600 transition" title="Repetir música" aria-pressed="false">
+                        <span class="text-sm font-extrabold">🔂</span>
+                    </button>
+                    <button type="button" onclick="toggleAudioPlay()" class="w-10 h-10 rounded-full bg-brand-500 hover:bg-brand-600 text-white flex items-center justify-center shadow-md shadow-brand-500/30 transition">
+                        <i id="audio-play-icon" class="fa-solid fa-play ml-0.5"></i>
+                    </button>
+                    <button type="button" id="audio-queue-btn" onclick="toggleAudioQueue()" class="px-2.5 py-2 rounded-full bg-gray-100 text-gray-600 hover:text-brand-600 transition" title="Lista de reprodução" aria-expanded="false">
+                        <i class="fa-solid fa-list"></i>
+                    </button>
+                    <button type="button" onclick="playNextFilteredItem()" class="px-3 py-1.5 rounded-full bg-brand-50 hover:bg-brand-500 text-brand-600 hover:text-white text-xs font-bold flex items-center gap-1.5 transition" title="Próximo / Next">
+                        <span data-i18n="btn_next">Próximo</span>
+                        <i class="fa-solid fa-forward-step"></i>
+                    </button>
+                </div>
+                <div class="w-full flex items-center gap-2 text-[11px] text-gray-500 font-medium">
+                    <span id="audio-current-time">00:00</span>
+                    <input id="audio-seek" type="range" min="0" max="100" value="0" class="w-full accent-brand-500 h-1.5 bg-gray-200 rounded-lg cursor-pointer">
+                    <span id="audio-duration">00:00</span>
+                </div>
+            </div>
+
+            <!-- Volume & Fechar -->
+            <div class="flex items-center justify-center gap-2 w-full sm:w-1/3 sm:justify-end">
+                <i class="fa-solid fa-volume-low text-brand-500 text-sm"></i>
+                <input id="audio-volume" aria-label="Volume" type="range" min="0" max="1" step="0.05" value="1" oninput="setAudioVolume(this.value)" class="w-28 sm:w-24 accent-brand-500 h-1.5 bg-gray-200 rounded-lg cursor-pointer">
+                <i class="fa-solid fa-volume-high text-brand-500 text-sm"></i>
+                <button type="button" onclick="closeAudioPlayer()" class="ml-2 p-2 rounded-full hover:bg-gray-100 text-gray-500 transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+        <div id="audio-queue-panel" class="hidden max-w-3xl mx-auto mt-3 border-t border-gray-200 pt-3">
+            <div class="flex items-center justify-between mb-2">
+                <strong class="text-sm text-gray-800">Fila de reprodução</strong>
+                <span class="text-xs text-gray-500">Usa as setas para organizar</span>
+            </div>
+            <ol id="audio-queue-list" class="space-y-1 max-h-44 overflow-y-auto"></ol>
+        </div>
+        <audio id="global-audio" class="hidden"></audio>
+    </div>
+
+    <!-- ==================== MODAL UPLOAD (VÍDEO & MÚSICA) ==================== -->
+    <div id="upload-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-lg rounded-3xl p-6 shadow-2xl border border-orange-100 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-4 border-b border-gray-100">
+                <h3 class="text-lg font-extrabold text-gray-900 flex items-center gap-2">
+                    <i class="fa-solid fa-cloud-arrow-up text-brand-500"></i>
+                    <span data-i18n="upload_modal_title">Carregar para ISAIAS,VIMU</span>
+                </h3>
+                <button type="button" onclick="closeUploadModal()" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleUploadSubmit(event)" class="space-y-4 mt-4">
+                <!-- Tipo de Conteúdo -->
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 uppercase mb-1.5" data-i18n="upload_type_label">Tipo de Ficheiro</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button type="button" id="type-video-btn" onclick="selectUploadType('video')" class="py-3 px-4 rounded-xl border-2 border-brand-500 bg-brand-50 text-brand-600 font-semibold text-sm flex items-center justify-center gap-2 transition">
+                            <i class="fa-solid fa-video"></i><span data-i18n="type_video">Vídeo / Clipe</span>
+                        </button>
+                        <button type="button" id="type-music-btn" onclick="selectUploadType('music')" class="py-3 px-4 rounded-xl border-2 border-gray-200 text-gray-600 font-semibold text-sm flex items-center justify-center gap-2 hover:border-brand-300 transition">
+                            <i class="fa-solid fa-music"></i><span data-i18n="type_music">Música / Áudio</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Título -->
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 uppercase mb-1" data-i18n="upload_title_label">Título</label>
+                    <input id="upload-title" type="text" required placeholder="Ex: Novo Clipe Oficial 2026" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:border-brand-500 outline-none text-sm">
+                </div>
+
+                <!-- Autor / Canal (ex: isaiascossa) -->
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 uppercase mb-1" data-i18n="upload_artist_label">Autor / Artista</label>
+                    <input id="upload-author" type="text" required placeholder="Ex: isaiascossa" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:border-brand-500 outline-none text-sm">
+                </div>
+
+                <!-- Qualidade do Vídeo (HD / 2K / 4K) -->
+                <div id="upload-quality-container">
+                    <label class="block text-xs font-bold text-gray-600 uppercase mb-1.5" data-i18n="upload_quality_label">Qualidade Máxima de Reprodução</label>
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <button type="button" id="qual-btn-HD" onclick="selectUploadQuality('HD')" class="qual-btn py-2 rounded-xl border-2 border-gray-200 text-gray-600 font-bold text-sm hover:border-brand-400 transition">HD 1080p</button>
+                        <button type="button" id="qual-btn-2K" onclick="selectUploadQuality('2K')" class="qual-btn py-2 rounded-xl border-2 border-gray-200 text-gray-600 font-bold text-sm hover:border-brand-400 transition">2K 1440p</button>
+                        <button type="button" id="qual-btn-4K" onclick="selectUploadQuality('4K')" class="qual-btn py-2 rounded-xl border-2 border-brand-500 bg-brand-500 text-white font-bold text-sm transition">4K 2160p</button>
+                    </div>
+                </div>
+
+                <!-- Ficheiro Local -->
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 uppercase mb-1.5" data-i18n="upload_file_label">Selecionar Ficheiro (MP4, WebM, MP3, WAV)</label>
+                    <label class="flex flex-col items-center justify-center p-4 rounded-2xl border-2 border-dashed border-orange-200 bg-brand-50/40 hover:bg-brand-50 cursor-pointer transition text-center">
+                        <i class="fa-solid fa-file-arrow-up text-brand-500 text-2xl mb-1.5"></i>
+                        <span id="selected-file-name" class="text-xs font-semibold text-gray-700" data-i18n="upload_drop_text">Clica para escolher um vídeo ou música do dispositivo</span>
+                        <input id="upload-file-input" type="file" accept="video/*,audio/*" onchange="handleFileChosen(this)" class="hidden">
+                    </label>
+                </div>
+
+                <div id="music-artwork-container" class="hidden">
+                    <label class="block text-xs font-bold text-gray-600 uppercase mb-1.5">Foto de capa da música (opcional)</label>
+                    <label class="flex items-center gap-3 p-3 rounded-xl border-2 border-dashed border-orange-200 bg-brand-50/40 cursor-pointer">
+                        <i class="fa-solid fa-image text-brand-500 text-xl"></i>
+                        <span id="music-artwork-name" class="text-xs font-semibold text-gray-700">Escolher imagem JPG, PNG ou WebP</span>
+                        <input id="music-artwork-input" type="file" accept="image/jpeg,image/png,image/webp" onchange="handleArtworkChosen(this)" class="hidden">
+                    </label>
+                    <img id="music-artwork-preview" class="hidden mt-2 w-20 h-20 rounded-xl object-cover" alt="Pré-visualização da capa da música">
+                </div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold shadow-md shadow-brand-500/25 transition" data-i18n="btn_publish">
+                    Publicar Agora
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL MANAGER PROFILE (ORGANIZAR, RENOMEAR & ELIMINAR) ==================== -->
+    <div id="manager-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-2xl rounded-3xl p-6 shadow-2xl border border-orange-100 max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between pb-4 border-b border-gray-100 shrink-0">
+                <div>
+                    <h3 class="text-lg font-extrabold text-gray-900 flex items-center gap-2">
+                        <i class="fa-solid fa-folder-open text-brand-500"></i>
+                        <span data-i18n="manager_modal_title">Manager Profile — Gerir Conteúdo</span>
+                    </h3>
+                    <p class="text-xs text-gray-500 mt-0.5" data-i18n="manager_modal_subtitle">Organiza, renomeia ou elimina os teus vídeos e músicas</p>
+                </div>
+                <button type="button" onclick="closeManagerModal()" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Filtro Rápido no Manager -->
+            <div class="flex items-center justify-between gap-2 my-4 shrink-0">
+                <div class="flex items-center gap-2">
+                    <button type="button" id="mgr-filter-all" onclick="setManagerFilter('all')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-brand-500 text-white transition" data-i18n="filter_all">Tudo</button>
+                    <button type="button" id="mgr-filter-video" onclick="setManagerFilter('video')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gray-100 text-gray-600 hover:bg-brand-50 transition" data-i18n="filter_videos">Vídeos</button>
+                    <button type="button" id="mgr-filter-music" onclick="setManagerFilter('music')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gray-100 text-gray-600 hover:bg-brand-50 transition" data-i18n="filter_music">Músicas</button>
+                </div>
+                <span id="manager-count-badge" class="text-xs font-bold text-brand-600 bg-brand-50 px-3 py-1 rounded-full">0 itens</span>
+            </div>
+
+            <!-- Lista de Conteúdos -->
+            <div id="manager-list" class="space-y-3 overflow-y-auto pr-1 flex-1">
+                <!-- Itens gerados dinamicamente via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL DEFINIÇÕES (PERFIL & IDIOMA PT/EN) ==================== -->
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl border border-orange-100 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-4 border-b border-gray-100">
+                <h3 class="text-lg font-extrabold text-gray-900 flex items-center gap-2">
+                    <i class="fa-solid fa-gear text-brand-500"></i>
+                    <span data-i18n="settings_title">Definições & Perfil</span>
+                </h3>
+                <button type="button" onclick="closeSettingsModal()" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="space-y-5 mt-5">
+                <!-- Foto de Capa & Foto de Perfil -->
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 uppercase mb-1.5" data-i18n="settings_cover_label">Foto de Capa & Perfil</label>
+                    <div class="relative h-28 w-full rounded-2xl overflow-hidden border border-orange-200 bg-brand-50">
+                        <img id="settings-cover-preview" src="https://placehold.co/1200x360/FF6B00/FFFFFF?text=ISAIAS%2CVIMU+%E2%80%A2+4K+VIDEO+%26+AUDIO+STUDIO" alt="Capa" class="w-full h-full object-cover">
+                        <label class="absolute top-2 right-2 px-3 py-1 rounded-full bg-black/60 hover:bg-brand-500 text-white text-[11px] font-bold cursor-pointer shadow transition flex items-center gap-1">
+                            <i class="fa-solid fa-image"></i>
+                            <span data-i18n="change_cover_btn">Alterar Capa</span>
+                            <input type="file" accept="image/*" onchange="previewProfileCover(this)" class="hidden">
+                        </label>
+                    </div>
+                    <div class="flex flex-col items-center -mt-10 relative z-10">
+                        <div class="relative group">
+                            <img id="settings-avatar-preview" src="https://placehold.co/150x150/FF6B00/FFFFFF?text=IV" alt="Avatar" class="w-20 h-20 rounded-full object-cover border-4 border-white shadow-md bg-white">
+                            <label class="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-brand-500 hover:bg-brand-600 text-white flex items-center justify-center cursor-pointer shadow-md transition">
+                                <i class="fa-solid fa-camera text-xs"></i>
+                                <input type="file" accept="image/*" onchange="previewProfileAvatar(this)" class="hidden">
+                            </label>
+                        </div>
+                        <span class="text-xs text-gray-500 mt-1.5" data-i18n="change_photo_btn">Alterar Foto</span>
+                    </div>
+                </div>
+
+                <!-- Nome do Perfil & Biográfico -->
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 uppercase mb-1" data-i18n="settings_name_label">Nome do Perfil</label>
+                        <input id="settings-name-input" type="text" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:border-brand-500 outline-none text-sm font-medium">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 uppercase mb-1" data-i18n="settings_bio_label">Biográfico / Sobre Mim</label>
+                        <textarea id="settings-bio-input" rows="2" data-i18n-placeholder="settings_bio_placeholder" placeholder="Escreve uma breve biografia sobre ti e o teu canal..." class="w-full px-4 py-2 rounded-xl border border-gray-200 focus:border-brand-500 outline-none text-sm resize-none"></textarea>
+                    </div>
+                </div>
+
+                <!-- Idioma PT / EN -->
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 uppercase mb-1.5" data-i18n="settings_lang_label">Idioma da Aplicação</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button type="button" id="lang-btn-pt" onclick="changeAppLanguage('pt')" class="py-3 px-4 rounded-xl border-2 border-brand-500 bg-brand-50 text-brand-600 font-bold text-sm flex items-center justify-center gap-2 transition">
+                            🇵🇹 Português (PT)
+                        </button>
+                        <button type="button" id="lang-btn-en" onclick="changeAppLanguage('en')" class="py-3 px-4 rounded-xl border-2 border-gray-200 text-gray-600 font-bold text-sm flex items-center justify-center gap-2 hover:border-brand-300 transition">
+                            🇺🇸 English (EN)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mudar Senha -->
+                <div class="p-4 rounded-2xl bg-orange-50/70 border border-orange-100 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-xs font-bold text-gray-700 uppercase" data-i18n="change_password_title">Mudar Senha</label>
+                        <i class="fa-solid fa-key text-brand-500 text-xs"></i>
+                    </div>
+                    <input id="settings-new-password" type="password" placeholder="Nova palavra-passe..." data-i18n-placeholder="new_password_placeholder" class="w-full px-3.5 py-2 rounded-xl bg-white border border-gray-200 focus:border-brand-500 outline-none text-sm">
+                    <input id="settings-confirm-password" type="password" placeholder="Confirmar nova palavra-passe..." data-i18n-placeholder="confirm_password_placeholder" class="w-full px-3.5 py-2 rounded-xl bg-white border border-gray-200 focus:border-brand-500 outline-none text-sm">
+                </div>
+
+                <!-- Guardar & Terminar Sessão -->
+                <div class="pt-2 space-y-2.5">
+                    <button type="button" onclick="saveProfileSettings()" class="w-full py-3 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold shadow-md shadow-brand-500/25 transition" data-i18n="btn_save_settings">
+                        Guardar Alterações
+                    </button>
+                    <button type="button" onclick="logoutUser()" class="w-full py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 font-semibold text-sm transition" data-i18n="btn_logout">
+                        Terminar Sessão
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL MONETIZAÇÃO ==================== -->
+    <div id="monetization-modal" class="fixed inset-0 z-[60] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-lg rounded-3xl p-6 shadow-2xl border border-green-100 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-4 border-b border-gray-100">
+                <h3 class="text-lg font-extrabold text-gray-900 flex items-center gap-2"><i class="fa-solid fa-chart-line text-green-600"></i> Monetização ISAIAS VIMU</h3>
+                <button type="button" onclick="closeMonetizationModal()" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p class="text-sm text-gray-500 mt-4">A aprovação é automática quando a conta atinge os dois requisitos.</p>
+            <div id="monetization-status-card" class="mt-4 rounded-2xl border border-orange-100 bg-orange-50 p-4">
+                <div class="flex items-center justify-between gap-3"><span class="text-xs font-bold uppercase tracking-wide text-gray-500">Estado da conta</span><span id="monetization-status-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-orange-100 text-orange-700">A verificar...</span></div>
+                <p id="monetization-status-message" class="text-sm font-semibold text-gray-800 mt-2">A consultar os teus dados...</p>
+            </div>
+            <div class="grid grid-cols-2 gap-3 mt-4">
+                <div class="rounded-2xl border border-gray-100 p-4"><p class="text-xs text-gray-500 font-semibold">Seguidores</p><p class="mt-1 text-2xl font-extrabold text-gray-900"><span id="monetization-followers">—</span><span class="text-sm text-gray-400 font-semibold"> / 500</span></p><div class="h-2 rounded-full bg-gray-100 mt-3 overflow-hidden"><div id="monetization-followers-bar" class="h-full bg-green-500 rounded-full" style="width:0%"></div></div></div>
+                <div class="rounded-2xl border border-gray-100 p-4"><p class="text-xs text-gray-500 font-semibold">Visualizações válidas</p><p class="mt-1 text-2xl font-extrabold text-gray-900"><span id="monetization-views">—</span><span class="text-sm text-gray-400 font-semibold"> / 5.000</span></p><div class="h-2 rounded-full bg-gray-100 mt-3 overflow-hidden"><div id="monetization-views-bar" class="h-full bg-green-500 rounded-full" style="width:0%"></div></div></div>
+            </div>
+            <div class="mt-4 rounded-2xl bg-gray-50 p-4 text-xs text-gray-600 leading-relaxed"><p class="font-bold text-gray-800 mb-1">Como são contadas as visualizações?</p>Vídeos publicados, com sessão iniciada, pelo menos 30 segundos de reprodução observada e sem contar visualizações do próprio criador. A mesma pessoa conta no máximo uma vez por vídeo por dia. Música não conta para este requisito.</div>
+            <div class="mt-3 rounded-2xl border border-blue-100 bg-blue-50 p-4 text-xs text-blue-800 leading-relaxed"><strong>Partilha de receitas:</strong> quando a publicidade e os pagamentos estiverem integrados, a receita publicitária líquida elegível será dividida em 50% para o criador e 50% para o ISAIAS VIMU. Esta área ainda não representa saldo nem pagamentos reais.</div>
+            <button type="button" onclick="loadMyMonetizationStatus()" class="w-full mt-4 py-3 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold transition"><i class="fa-solid fa-rotate mr-2"></i>Atualizar progresso</button>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL ESQUECER SENHA ==================== -->
+    <div id="forgot-password-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl border border-orange-100">
+            <div class="flex items-center justify-between pb-4 border-b border-gray-100">
+                <h3 class="text-lg font-extrabold text-gray-900 flex items-center gap-2">
+                    <i class="fa-solid fa-unlock-keyhole text-brand-500"></i>
+                    <span data-i18n="forgot_password_title">Esquecer Senha</span>
+                </h3>
+                <button type="button" onclick="closeForgotPasswordModal()" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form onsubmit="handleForgotPasswordSubmit(event)" class="space-y-4 mt-5">
+                <p class="text-xs text-gray-500 leading-relaxed" data-i18n="forgot_password_desc">
+                    Introduz o teu e-mail. Vamos enviar-te um link seguro para criares uma nova palavra-passe.
+                </p>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 uppercase mb-1" data-i18n="label_email">E-mail ou Telemóvel</label>
+                    <input id="forgot-email-input" type="text" required placeholder="exemplo@isaiasvimu.com" class="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:border-brand-500 outline-none text-sm">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-brand-500 hover:bg-brand-600 text-white font-bold shadow-md shadow-brand-500/25 transition" data-i18n="btn_reset_password">
+                    Recuperar e Guardar Senha
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // --- SUPABASE: CONFIGURAÇÃO DO PROJETO ISAIAS VIMU ---
+        // A chave publishable é própria para uso no navegador. Nunca colocar service_role aqui.
+        const SUPABASE_URL = 'https://ijurllkvxmmuncfjcsmq.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_Jtyg5O52t-8R8PIYsiSKcg_4zRpbFjW';
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // --- 0. GLOBAL HELPERS FOR INLINE HANDLERS ---
+        window.toggleVideoFullscreen = function () {
+            const container = document.getElementById('video-player-container');
+            const videoEl = document.getElementById('active-video-player');
+            if (!container || !videoEl) return;
+
+            const isFullscreen = document.fullscreenElement || document.webkitFullscreenElement;
+
+            if (!isFullscreen) {
+                if (container.requestFullscreen) {
+                    container.requestFullscreen().catch(() => {
+                        if (videoEl.webkitEnterFullscreen) videoEl.webkitEnterFullscreen();
+                    });
+                } else if (container.webkitRequestFullscreen) {
+                    container.webkitRequestFullscreen();
+                } else if (videoEl.webkitEnterFullscreen) {
+                    videoEl.webkitEnterFullscreen();
+                }
+            } else {
+                window.exitFullscreenSafe();
+            }
+        };
+
+        window.exitFullscreenSafe = function () {
+            if (document.exitFullscreen) {
+                document.exitFullscreen().catch(() => {});
+            } else if (document.webkitExitFullscreen) {
+                document.webkitExitFullscreen();
+            }
+        };
+
+        // --- 1. TRANSLATIONS (PT / EN) ---
+        const i18n = {
+            pt: {
+                app_tagline: "Vídeos em Alta Definição e Músicas sem Limites",
+                tab_login: "Iniciar Sessão",
+                tab_register: "Criar Conta",
+                label_email: "E-mail ou Telemóvel",
+                label_password: "Palavra-passe",
+                label_confirm_password: "Confirmar palavra-passe",
+                forgot_password_link: "Esquecer senha?",
+                forgot_password_title: "Esquecer Senha",
+                forgot_password_desc: "Introduz o teu e-mail. Vamos enviar-te um link seguro para criares uma nova palavra-passe.",
+                new_password_label: "Nova Palavra-passe",
+                btn_reset_password: "Recuperar e Guardar Senha",
+                change_password_title: "Mudar Senha",
+                new_password_placeholder: "Nova palavra-passe...",
+                confirm_password_placeholder: "Confirmar nova palavra-passe...",
+                btn_login: "Entrar no ISAIAS,VIMU",
+                label_fullname: "Nome do Perfil",
+                btn_register: "Criar Minha Conta",
+                search_placeholder: "Pesquisar vídeos, clipes ou músicas...",
+                btn_previous: "Anterior",
+                btn_next: "Próximo",
+                btn_upload: "Carregar",
+                manager_btn: "Manager Profile",
+                manager_modal_title: "Manager Profile — Gerir Conteúdo",
+                manager_modal_subtitle: "Organiza, renomeia ou elimina os teus vídeos e músicas",
+                manager_rename_placeholder: "Novo nome do vídeo ou música...",
+                manager_save_name: "Guardar Nome",
+                manager_delete_btn: "Eliminar",
+                manager_confirm_delete: "Tens a certeza que queres eliminar?",
+                manager_empty: "Ainda não tens vídeos ou músicas nesta categoria.",
+                bio_badge: "Biográfico",
+                edit_bio_btn: "Editar Bio",
+                change_cover_btn: "Alterar Capa",
+                settings_cover_label: "Foto de Capa & Perfil",
+                default_bio: "Criador oficial no ISAIAS,VIMU. Partilhando vídeos em 4K e músicas exclusivas.",
+                filter_all: "Tudo",
+                filter_videos: "Vídeos & Clipes",
+                filter_music: "Músicas & Áudio",
+                section_trending: "Em Destaque",
+                empty_title: "Nenhum conteúdo encontrado",
+                empty_desc: "Tenta pesquisar outro termo ou carrega o teu próprio vídeo ou música!",
+                quality_label: "Qualidade:",
+                fullscreen_btn: "Ecrã Inteiro",
+                exit_fullscreen_btn: "Sair Ecrã Inteiro",
+                upload_modal_title: "Carregar para ISAIAS,VIMU",
+                upload_type_label: "Tipo de Ficheiro",
+                type_video: "Vídeo / Clipe",
+                type_music: "Música / Áudio",
+                upload_title_label: "Título",
+                upload_artist_label: "Autor / Artista",
+                upload_quality_label: "Qualidade Máxima de Reprodução",
+                upload_file_label: "Selecionar Ficheiro (MP4, WebM, MP3, WAV)",
+                upload_drop_text: "Clica para escolher um vídeo ou música do dispositivo",
+                btn_publish: "Publicar Agora",
+                published_on: "Publicado em",
+                settings_title: "Definições & Perfil",
+                change_photo_btn: "Alterar Foto",
+                settings_name_label: "Nome do Perfil",
+                settings_bio_label: "Biográfico / Sobre Mim",
+                settings_bio_placeholder: "Escreve uma breve biografia sobre ti e o teu canal...",
+                settings_lang_label: "Idioma da Aplicação",
+                btn_save_settings: "Guardar Alterações",
+                btn_logout: "Terminar Sessão"
+            },
+            en: {
+                app_tagline: "High Definition Videos & Unlimited Music",
+                tab_login: "Sign In",
+                tab_register: "Create Account",
+                label_email: "Email or Phone",
+                label_password: "Password",
+                label_confirm_password: "Confirm password",
+                forgot_password_link: "Forgot password?",
+                forgot_password_title: "Forgot Password",
+                forgot_password_desc: "Enter your email. We will send you a secure link to create a new password.",
+                new_password_label: "New Password",
+                btn_reset_password: "Recover & Save Password",
+                change_password_title: "Change Password",
+                new_password_placeholder: "New password...",
+                confirm_password_placeholder: "Confirm new password...",
+                btn_login: "Enter ISAIAS,VIMU",
+                label_fullname: "Profile Name",
+                btn_register: "Create My Account",
+                search_placeholder: "Search videos, clips, or music...",
+                btn_previous: "Previous",
+                btn_next: "Next",
+                btn_upload: "Upload",
+                manager_btn: "Manager Profile",
+                manager_modal_title: "Manager Profile — Manage Content",
+                manager_modal_subtitle: "Organize, rename, or delete your videos and music",
+                manager_rename_placeholder: "New video or music title...",
+                manager_save_name: "Save Name",
+                manager_delete_btn: "Delete",
+                manager_confirm_delete: "Are you sure you want to delete?",
+                manager_empty: "You don't have any videos or music in this category yet.",
+                bio_badge: "Biography",
+                edit_bio_btn: "Edit Bio",
+                change_cover_btn: "Change Cover",
+                settings_cover_label: "Cover & Profile Photo",
+                default_bio: "Official creator on ISAIAS,VIMU. Sharing 4K videos and exclusive music.",
+                filter_all: "All",
+                filter_videos: "Videos & Clips",
+                filter_music: "Music & Audio",
+                section_trending: "Trending Now",
+                empty_title: "No content found",
+                empty_desc: "Try another search term or upload your own video or music!",
+                quality_label: "Quality:",
+                fullscreen_btn: "Full Screen",
+                exit_fullscreen_btn: "Exit Full Screen",
+                upload_modal_title: "Upload to ISAIAS,VIMU",
+                upload_type_label: "File Type",
+                type_video: "Video / Clip",
+                type_music: "Music / Audio",
+                upload_title_label: "Title",
+                upload_artist_label: "Creator / Artist",
+                upload_quality_label: "Maximum Playback Quality",
+                upload_file_label: "Select File (MP4, WebM, MP3, WAV)",
+                upload_drop_text: "Click to choose a video or music file from device",
+                btn_publish: "Publish Now",
+                published_on: "Published on",
+                settings_title: "Settings & Profile",
+                change_photo_btn: "Change Photo",
+                settings_name_label: "Profile Name",
+                settings_bio_label: "Biography / About Me",
+                settings_bio_placeholder: "Write a short biography about yourself and your channel...",
+                settings_lang_label: "Application Language",
+                btn_save_settings: "Save Changes",
+                btn_logout: "Log Out"
+            }
+        };
+
+        // --- 2. STATE & MOCK DATA ---
+        const DEFAULT_AVATAR = "https://placehold.co/150x150/FF6B00/FFFFFF?text=IV";
+        const DEFAULT_COVER = "https://placehold.co/1200x360/FF6B00/FFFFFF?text=ISAIAS%2CVIMU+%E2%80%A2+4K+VIDEO+%26+AUDIO+STUDIO";
+        // Capa automática oficial ISAIAS,VIMU para músicas sem imagem personalizada.
+        function createDefaultAudioCover() {
+            return 'data:image/jpeg;base64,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';
+        }
+        const DEFAULT_AUDIO_COVER = createDefaultAudioCover();
+        const initialAudioCover = document.getElementById('audio-cover');
+        if (initialAudioCover) initialAudioCover.src = DEFAULT_AUDIO_COVER;
+
+        function safeStorageFileName(name) {
+            const cleaned = (name || 'ficheiro').normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g, '_').replace(/^\.+/, '').slice(-100);
+            return cleaned || 'ficheiro';
+        }
+
+        function getStorageObjectPath(publicUrl, bucket) {
+            if (!publicUrl) return null;
+            const marker = `/storage/v1/object/public/${bucket}/`;
+            const index = publicUrl.indexOf(marker);
+            return index >= 0 ? decodeURIComponent(publicUrl.slice(index + marker.length)) : null;
+        }
+
+        const defaultMedia = [
+            {
+                id: 'vid-1',
+                type: 'video',
+                title: 'Horizonte Urbano - Clipe Oficial (4K Ultra HD)',
+                author: 'isaiascossa',
+                views: '142K visualizações',
+                uploadedAt: { pt: '14 Out 2026', en: 'Oct 14, 2026' },
+                duration: '03:45',
+                quality: '4K',
+                thumbnail: 'https://placehold.co/640x360/FF6B00/FFFFFF?text=4K+CLIP+ISAIAS,VIMU',
+                url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4'
+            },
+            {
+                id: 'mus-1',
+                type: 'music',
+                title: 'Ritmo Solar (Studio Master)',
+                author: 'isaiascossa',
+                views: '89K reproduções',
+                uploadedAt: { pt: '02 Nov 2026', en: 'Nov 02, 2026' },
+                duration: '02:58',
+                quality: 'Hi-Fi',
+                thumbnail: DEFAULT_AUDIO_COVER,
+                url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'
+            },
+            {
+                id: 'vid-2',
+                type: 'video',
+                title: 'Viagem Costeira ao Pôr do Sol - Natureza 2K',
+                author: 'isaiascossa',
+                views: '64K visualizações',
+                uploadedAt: { pt: '19 Ago 2026', en: 'Aug 19, 2026' },
+                duration: '04:12',
+                quality: '2K',
+                thumbnail: 'https://placehold.co/640x360/F97316/FFFFFF?text=2K+NATURE+VIDEO',
+                url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4'
+            },
+            {
+                id: 'mus-2',
+                type: 'music',
+                title: 'Noite em Maputo (Acoustic Session)',
+                author: 'isaiascossa',
+                views: '210K reproduções',
+                uploadedAt: { pt: '25 Set 2026', en: 'Sep 25, 2026' },
+                duration: '04:05',
+                quality: 'Hi-Fi',
+                thumbnail: 'https://placehold.co/400x400/FF6B00/FFFFFF?text=ACOUSTIC+SESSION',
+                url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3'
+            },
+            {
+                id: 'vid-3',
+                type: 'video',
+                title: 'Energia Pura - Performance ao Vivo HD',
+                author: 'isaiascossa',
+                views: '31K visualizações',
+                uploadedAt: { pt: '10 Nov 2026', en: 'Nov 10, 2026' },
+                duration: '05:20',
+                quality: 'HD',
+                thumbnail: 'https://placehold.co/640x360/EA580C/FFFFFF?text=LIVE+HD+SHOW',
+                url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4'
+            },
+            {
+                id: 'mus-3',
+                type: 'music',
+                title: 'Ondas Laranja (Chill Lo-Fi)',
+                author: 'isaiascossa',
+                views: '55K reproduções',
+                uploadedAt: { pt: '28 Nov 2026', en: 'Nov 28, 2026' },
+                duration: '03:18',
+                quality: 'Hi-Fi',
+                thumbnail: 'https://placehold.co/400x400/FFF7ED/FF6B00?text=LO-FI+ORANGE',
+                url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3'
+            }
+        ];
+
+        function formatUploadDate(dateObj) {
+            const d = dateObj || new Date();
+            const monthsPt = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+            const monthsEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            const day = String(d.getDate()).padStart(2, '0');
+            const year = d.getFullYear();
+            return {
+                pt: `${day} ${monthsPt[d.getMonth()]} ${year}`,
+                en: `${monthsEn[d.getMonth()]} ${day}, ${year}`
+            };
+        }
+
+        function getMediaDateLabel(item) {
+            if (!item || !item.uploadedAt) {
+                return formatUploadDate(new Date())[state.lang];
+            }
+            if (typeof item.uploadedAt === 'string') return item.uploadedAt;
+            return item.uploadedAt[state.lang] || item.uploadedAt.pt;
+        }
+
+        let monetizationTrackingCleanup = null;
+
+        let state = {
+            user: null,
+            lang: localStorage.getItem('isaias_vimu_lang') || 'pt',
+            filter: 'all',
+            managerFilter: 'all',
+            editingItemId: null,
+            confirmDeleteId: null,
+            search: '',
+            media: [...defaultMedia],
+            currentVideo: null,
+            currentAudio: null,
+            selectedUploadType: 'video',
+            selectedQuality: '4K',
+            tempAvatar: null,
+            tempCover: null,
+            repeatAudio: false,
+            playlistOrder: [],
+            artworkFile: null
+        };
+
+        // --- 3. INITIALIZATION ---
+        window.onload = async function () {
+            applyLanguage(state.lang);
+            setupAudioEvents();
+            setupFullscreenEvents();
+            try {
+                const { data: { session }, error } = await supabaseClient.auth.getSession();
+                if (error) throw error;
+                if (session?.user) {
+                    await loadAuthenticatedUser(session.user);
+                    await loadMediaFromSupabase();
+                    showMainApp();
+                    if (window.location.hash.includes('type=recovery')) {
+                        openSettingsModal();
+                        showToast(state.lang === 'pt' ? 'Define a tua nova palavra-passe.' : 'Set your new password.');
+                    }
+                } else {
+                    document.getElementById('auth-screen').classList.remove('hidden');
+                }
+                supabaseClient.auth.onAuthStateChange(async (event, session) => {
+                    if (event === 'PASSWORD_RECOVERY' && session?.user) {
+                        await loadAuthenticatedUser(session.user);
+                        await loadMediaFromSupabase();
+                        showMainApp();
+                        openSettingsModal();
+                        showToast(state.lang === 'pt' ? 'Define a tua nova palavra-passe.' : 'Set your new password.');
+                    }
+                });
+            } catch (err) {
+                console.error('Supabase initialization:', err);
+                document.getElementById('auth-screen').classList.remove('hidden');
+                showToast('Não foi possível ligar ao Supabase. Verifica a ligação à Internet.');
+            }
+        };
+
+        async function loadAuthenticatedUser(authUser) {
+            // O esquema inicial confirmado de profiles contém id, username e display_name.
+            // Campos opcionais são lidos separadamente para não bloquear o login.
+            const fallbackName = authUser.user_metadata?.full_name || authUser.email?.split('@')[0] || 'Utilizador VIMU';
+            let profile = null;
+            const basic = await supabaseClient
+                .from('profiles')
+                .select('id, username, display_name')
+                .eq('id', authUser.id)
+                .maybeSingle();
+            if (basic.error) {
+                console.warn('Não foi possível carregar o perfil; a sessão continuará:', basic.error.message);
+            } else {
+                profile = basic.data;
+            }
+
+            // Tenta obter campos opcionais sem os tornar requisito para autenticar.
+            const optional = await supabaseClient
+                .from('profiles')
+                .select('bio, avatar_url, cover_url')
+                .eq('id', authUser.id)
+                .maybeSingle();
+            const extras = optional.error ? {} : (optional.data || {});
+            state.user = {
+                id: authUser.id,
+                email: authUser.email || '',
+                name: profile?.display_name || fallbackName,
+                username: profile?.username || '',
+                bio: extras.bio || i18n[state.lang].default_bio,
+                avatar: extras.avatar_url || DEFAULT_AVATAR,
+                cover: extras.cover_url || DEFAULT_COVER
+            };
+        }
+
+        // --- SUPABASE MEDIA: carregar publicações reais ---
+        async function loadMediaFromSupabase() {
+            if (!state.user?.id) return;
+            const { data, error } = await supabaseClient
+                .from('videos')
+                .select('id, owner_id, title, description, media_type, content_url, thumbnail_url, category, status, views, created_at')
+                .order('created_at', { ascending: false });
+            if (error) throw error;
+
+            state.media = (data || []).filter(row => row.content_url).map(row => {
+                const isVideo = row.media_type === 'video';
+                const date = row.created_at ? new Date(row.created_at) : new Date();
+                const views = Number(row.views || 0);
+                return {
+                    id: row.id,
+                    ownerId: row.owner_id,
+                    type: isVideo ? 'video' : 'music',
+                    title: row.title || 'Sem título',
+                    description: row.description || '',
+                    author: row.owner_id === state.user.id ? state.user.name : 'Criador VIMU',
+                    views: state.lang === 'pt' ? `${views} visualizações` : `${views} views`,
+                    uploadedAt: formatUploadDate(date),
+                    duration: isVideo ? (row.category || 'HD') : 'Hi-Fi',
+                    quality: isVideo ? (['HD','2K','4K'].includes(row.category) ? row.category : 'HD') : 'Hi-Fi',
+                    thumbnail: row.thumbnail_url || (isVideo
+                        ? 'https://placehold.co/640x360/FF6B00/FFFFFF?text=ISAIAS%2CVIMU+VIDEO'
+                        : DEFAULT_AUDIO_COVER),
+                    url: row.content_url,
+                    storageBucket: isVideo ? 'videos' : 'music'
+                };
+            });
+        }
+
+        // --- 4. TOAST NOTIFICATION ---
+        function showToast(message) {
+            const toast = document.getElementById('toast-box');
+            const msgEl = document.getElementById('toast-message');
+            if (!toast || !msgEl) return;
+            msgEl.textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // --- 5. AUTHENTICATION ---
+        function switchAuthTab(tab) {
+            const loginForm = document.getElementById('login-form');
+            const regForm = document.getElementById('register-form');
+            const tabLogin = document.getElementById('tab-login');
+            const tabReg = document.getElementById('tab-register');
+
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                regForm.classList.add('hidden');
+                tabLogin.className = "flex-1 py-2.5 text-sm font-semibold rounded-lg bg-white text-brand-500 shadow-sm transition";
+                tabReg.className = "flex-1 py-2.5 text-sm font-semibold rounded-lg text-gray-500 hover:text-gray-800 transition";
+            } else {
+                loginForm.classList.add('hidden');
+                regForm.classList.remove('hidden');
+                tabReg.className = "flex-1 py-2.5 text-sm font-semibold rounded-lg bg-white text-brand-500 shadow-sm transition";
+                tabLogin.className = "flex-1 py-2.5 text-sm font-semibold rounded-lg text-gray-500 hover:text-gray-800 transition";
+            }
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+            if (!email.includes('@')) {
+                showToast(state.lang === 'pt' ? 'Introduz um endereço de e-mail válido.' : 'Enter a valid email address.');
+                return;
+            }
+            const submit = document.querySelector('#login-form button[type="submit"]');
+            submit.disabled = true;
+            try {
+                const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+                if (error) throw error;
+                if (!data?.user) throw new Error('A autenticação não devolveu um utilizador. Tenta novamente.');
+                await loadAuthenticatedUser(data.user);
+                // Falhas ao carregar a biblioteca não podem impedir a entrada na conta.
+                try {
+                    await loadMediaFromSupabase();
+                } catch (mediaError) {
+                    console.error('Sessão iniciada, mas a biblioteca não carregou:', mediaError);
+                    state.media = state.media || [];
+                }
+                showMainApp();
+                showToast(state.lang === 'pt' ? `Bem-vindo de volta, ${state.user.name}!` : `Welcome back, ${state.user.name}!`);
+            } catch (err) {
+                console.error('Erro ao iniciar sessão:', err);
+                const msg = err?.message || 'Erro desconhecido';
+                showToast(msg);
+            } finally { submit.disabled = false; }
+        }
+
+        function toggleRegisterPassword(inputId, button) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            const showing = input.type === 'text';
+            input.type = showing ? 'password' : 'text';
+            button.textContent = showing ? 'Mostrar' : 'Ocultar';
+            button.setAttribute('aria-label', showing ? 'Mostrar palavra-passe' : 'Ocultar palavra-passe');
+        }
+
+        async function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const password = document.getElementById('reg-password').value;
+            const confirmPassword = document.getElementById('reg-confirm-password').value;
+            if (password !== confirmPassword) {
+                showToast(state.lang === 'pt' ? 'As palavras-passe não coincidem.' : 'Passwords do not match.');
+                document.getElementById('reg-confirm-password').focus();
+                return;
+            }
+            if (!email.includes('@')) {
+                showToast(state.lang === 'pt' ? 'Para criar conta, usa um e-mail válido.' : 'Use a valid email address to create an account.');
+                return;
+            }
+            if (password.length < 6) {
+                showToast(state.lang === 'pt' ? 'A palavra-passe deve ter pelo menos 6 caracteres.' : 'Password must be at least 6 characters.');
+                return;
+            }
+            const submit = document.querySelector('#register-form button[type="submit"]');
+            submit.disabled = true;
+            try {
+                const { data, error } = await supabaseClient.auth.signUp({
+                    email, password, options: { data: { full_name: name } }
+                });
+                if (error) throw error;
+                if (data.session && data.user) {
+                    await loadAuthenticatedUser(data.user);
+                    try { await loadMediaFromSupabase(); } catch (mediaError) { console.error('Biblioteca não carregou:', mediaError); }
+                    showMainApp();
+                    showToast(state.lang === 'pt' ? 'Conta criada com sucesso!' : 'Account created successfully!');
+                } else {
+                    showToast(state.lang === 'pt' ? 'Conta criada! Confirma o teu e-mail através do link enviado para entrares.' : 'Account created! Confirm your email using the link sent to you.');
+                    switchAuthTab('login');
+                }
+            } catch (err) {
+                showToast(err.message || (state.lang === 'pt' ? 'Não foi possível criar a conta.' : 'Could not create account.'));
+            } finally { submit.disabled = false; }
+        }
+
+        function openForgotPasswordModal() {
+            const loginEmail = document.getElementById('login-email').value.trim();
+            if (loginEmail) {
+                document.getElementById('forgot-email-input').value = loginEmail;
+            }
+            document.getElementById('forgot-password-modal').classList.remove('hidden');
+        }
+
+        function closeForgotPasswordModal() {
+            document.getElementById('forgot-password-modal').classList.add('hidden');
+        }
+
+        async function handleForgotPasswordSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById('forgot-email-input').value.trim();
+            if (!email.includes('@')) {
+                showToast(state.lang === 'pt' ? 'Introduz o e-mail da tua conta.' : 'Enter your account email.');
+                return;
+            }
+            try {
+                const redirectTo = window.location.origin + window.location.pathname;
+                const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo });
+                if (error) throw error;
+                closeForgotPasswordModal();
+                showToast(state.lang === 'pt' ? 'Enviámos um link para o teu e-mail. Abre-o para definir uma nova palavra-passe.' : 'We sent you a link. Open it to set a new password.');
+            } catch (err) {
+                showToast(err.message || 'Não foi possível enviar o link de recuperação.');
+            }
+        }
+
+        window.openForgotPasswordModal = openForgotPasswordModal;
+        window.closeForgotPasswordModal = closeForgotPasswordModal;
+        window.handleForgotPasswordSubmit = handleForgotPasswordSubmit;
+
+        async function logoutUser() {
+            try {
+                const { error } = await supabaseClient.auth.signOut();
+                if (error) throw error;
+                state.user = null;
+                closeSettingsModal();
+                closeVideoModal();
+                closeAudioPlayer();
+                document.getElementById('app-screen').classList.add('hidden');
+                document.getElementById('auth-screen').classList.remove('hidden');
+                document.getElementById('login-password').value = '';
+                showToast(state.lang === 'pt' ? 'Sessão terminada.' : 'Signed out.');
+            } catch (err) { showToast(err.message || 'Não foi possível terminar a sessão.'); }
+        }
+
+        function showMainApp() {
+            document.getElementById('auth-screen').classList.add('hidden');
+            document.getElementById('app-screen').classList.remove('hidden');
+            updateProfileUI();
+            renderMediaGrid();
+        }
+
+        function updateProfileUI() {
+            if (!state.user) return;
+            const avatarUrl = state.user.avatar || DEFAULT_AVATAR;
+            const coverUrl = state.user.cover || DEFAULT_COVER;
+            const bioText = state.user.bio || i18n[state.lang].default_bio;
+            const handleSlug = '@' + (state.user.name || 'isaiascossa').toLowerCase().replace(/[^a-z0-9._]/g, '');
+
+            const headerNameEl = document.getElementById('header-user-name');
+            const headerAvatarEl = document.getElementById('header-avatar');
+            const bioNameEl = document.getElementById('bio-card-name');
+            const bioHandleEl = document.getElementById('bio-card-handle');
+            const bioAvatarEl = document.getElementById('bio-card-avatar');
+            const bioTextEl = document.getElementById('bio-card-text');
+            const coverImgEl = document.getElementById('profile-cover-img');
+
+            if (headerNameEl) headerNameEl.textContent = state.user.name;
+            if (headerAvatarEl) headerAvatarEl.src = avatarUrl;
+            if (bioNameEl) bioNameEl.textContent = state.user.name;
+            if (bioHandleEl) bioHandleEl.textContent = handleSlug;
+            if (bioAvatarEl) bioAvatarEl.src = avatarUrl;
+            if (bioTextEl) bioTextEl.textContent = bioText;
+            if (coverImgEl) coverImgEl.src = coverUrl;
+        }
+
+        // --- 6. MEDIA RENDERING, FILTERING, PREVIOUS & NEXT ---
+        function getFilteredMediaList() {
+            return state.media.filter(item => {
+                const matchesType = state.filter === 'all' || item.type === state.filter;
+                const q = state.search.toLowerCase();
+                const matchesSearch = !q || item.title.toLowerCase().includes(q) || item.author.toLowerCase().includes(q);
+                return matchesType && matchesSearch;
+            });
+        }
+
+        function setFilter(filterType) {
+            state.filter = filterType;
+            const buttons = {
+                all: document.getElementById('filter-all'),
+                video: document.getElementById('filter-video'),
+                music: document.getElementById('filter-music')
+            };
+
+            Object.keys(buttons).forEach(key => {
+                if (key === filterType) {
+                    buttons[key].className = "px-4 py-2 rounded-xl text-sm font-semibold bg-brand-500 text-white shadow-sm whitespace-nowrap transition";
+                } else {
+                    buttons[key].className = "px-4 py-2 rounded-xl text-sm font-semibold bg-white text-gray-600 border border-gray-200 hover:border-brand-300 whitespace-nowrap transition";
+                }
+            });
+
+            renderMediaGrid();
+        }
+
+        function handleSearch(value) {
+            state.search = value;
+            renderMediaGrid();
+        }
+
+        function submitSearch(inputId) {
+            const input = document.getElementById(inputId);
+            const value = input ? input.value.trim() : state.search;
+            state.search = value;
+            // Keep both desktop and mobile search fields synchronized.
+            ['search-input', 'search-input-mobile'].forEach(id => {
+                const field = document.getElementById(id);
+                if (field && field !== input) field.value = value;
+            });
+            renderMediaGrid();
+            const message = value
+                ? (state.lang === 'pt' ? `Pesquisa: ${value}` : `Search: ${value}`)
+                : (state.lang === 'pt' ? 'A mostrar todos os conteúdos.' : 'Showing all content.');
+            showToast(message);
+        }
+
+        function getOrderedMusicPlaylist() {
+            const music = state.media.filter(item => item.type === 'music');
+            const ids = state.playlistOrder.length ? state.playlistOrder : music.map(item => item.id);
+            return ids.map(id => music.find(item => item.id === id)).filter(Boolean).concat(music.filter(item => !ids.includes(item.id)));
+        }
+
+        function playNextFilteredItem() {
+            const isAudioMode = !!state.currentAudio && document.getElementById('video-modal').classList.contains('hidden');
+            const list = isAudioMode ? getOrderedMusicPlaylist() : getFilteredMediaList();
+            if (list.length === 0) {
+                showToast(state.lang === 'pt' ? 'Nenhum resultado para avançar.' : 'No results to advance.');
+                return;
+            }
+
+            const currentId = (!document.getElementById('video-modal').classList.contains('hidden') && state.currentVideo)
+                ? state.currentVideo.id
+                : (state.currentAudio ? state.currentAudio.id : null);
+
+            let nextIndex = 0;
+            if (currentId) {
+                const currentIdx = list.findIndex(item => item.id === currentId);
+                if (currentIdx !== -1) {
+                    nextIndex = (currentIdx + 1) % list.length;
+                }
+            }
+
+            const nextItem = list[nextIndex];
+            openMedia(nextItem.id);
+            showToast(
+                state.lang === 'pt'
+                    ? `Próximo: ${nextItem.title}`
+                    : `Next: ${nextItem.title}`
+            );
+        }
+
+        function playPreviousFilteredItem() {
+            const isAudioMode = !!state.currentAudio && document.getElementById('video-modal').classList.contains('hidden');
+            const list = isAudioMode ? getOrderedMusicPlaylist() : getFilteredMediaList();
+            if (list.length === 0) {
+                showToast(state.lang === 'pt' ? 'Nenhum resultado anterior.' : 'No previous results.');
+                return;
+            }
+
+            const currentId = (!document.getElementById('video-modal').classList.contains('hidden') && state.currentVideo)
+                ? state.currentVideo.id
+                : (state.currentAudio ? state.currentAudio.id : null);
+
+            let prevIndex = list.length - 1;
+            if (currentId) {
+                const currentIdx = list.findIndex(item => item.id === currentId);
+                if (currentIdx !== -1) {
+                    prevIndex = (currentIdx - 1 + list.length) % list.length;
+                }
+            }
+
+            const prevItem = list[prevIndex];
+            openMedia(prevItem.id);
+            showToast(
+                state.lang === 'pt'
+                    ? `Anterior: ${prevItem.title}`
+                    : `Previous: ${prevItem.title}`
+            );
+        }
+
+        function renderMediaGrid() {
+            const grid = document.getElementById('media-grid');
+            const emptyState = document.getElementById('empty-state');
+            const filtered = getFilteredMediaList();
+
+            grid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            filtered.forEach(item => {
+                const isVideo = item.type === 'video';
+                const isCurrentlyPlaying = (state.currentVideo && state.currentVideo.id === item.id && !document.getElementById('video-modal').classList.contains('hidden')) ||
+                                           (state.currentAudio && state.currentAudio.id === item.id);
+
+                const badgeColor = item.quality === '4K' ? 'bg-brand-500 text-white' :
+                                   item.quality === '2K' ? 'bg-orange-600 text-white' :
+                                   isVideo ? 'bg-gray-900/80 text-white' : 'bg-brand-100 text-brand-600';
+
+                const card = document.createElement('div');
+                card.className = `group bg-white rounded-2xl border ${isCurrentlyPlaying ? 'border-brand-500 ring-2 ring-brand-500/20' : 'border-gray-100'} overflow-hidden shadow-sm hover:shadow-md hover:border-brand-200 transition cursor-pointer flex flex-col`;
+                card.onclick = () => openMedia(item.id);
+
+                card.innerHTML = `
+                    <div class="relative aspect-video bg-gray-100 overflow-hidden">
+                        <img src="${item.thumbnail}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                            <div class="w-12 h-12 rounded-full bg-brand-500 text-white flex items-center justify-center shadow-lg transform scale-90 group-hover:scale-100 transition">
+                                <i class="fa-solid ${isVideo ? 'fa-play ml-0.5' : 'fa-headphones'} text-lg"></i>
+                            </div>
+                        </div>
+                        <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-lg text-xs font-extrabold tracking-wide shadow-sm ${badgeColor}">
+                            ${isVideo ? item.quality : '<i class="fa-solid fa-music mr-1"></i>ÁUDIO'}
+                        </span>
+                        <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/75 text-white text-xs font-medium">
+                            ${item.duration}
+                        </span>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-gray-900 text-sm sm:text-base line-clamp-2 group-hover:text-brand-500 transition">${item.title}</h3>
+                            <div class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1.5 text-xs">
+                                <span class="text-gray-700 font-bold"><i class="fa-solid fa-circle-user text-brand-500 mr-1"></i>${item.author}</span>
+                                <span class="text-gray-300">•</span>
+                                <span class="text-gray-500 font-medium"><i class="fa-regular fa-calendar text-brand-500 mr-1"></i>${getMediaDateLabel(item)}</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between mt-3 pt-3 border-t border-gray-50 text-xs text-gray-400">
+                            <span>${item.views}</span>
+                            <span class="text-brand-500 font-semibold">${isVideo ? (state.lang === 'pt' ? 'Assistir' : 'Watch') : (state.lang === 'pt' ? 'Escutar' : 'Listen')} &rarr;</span>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // --- MONETIZAÇÃO: elegibilidade automática e contagem de visualizações ---
+        async function openMonetizationModal() {
+            if (!state.user?.id) {
+                showToast(state.lang === 'pt' ? 'Inicia sessão para consultar a monetização.' : 'Sign in to view monetization.');
+                return;
+            }
+            document.getElementById('monetization-modal').classList.remove('hidden');
+            await loadMyMonetizationStatus();
+        }
+
+        function closeMonetizationModal() {
+            document.getElementById('monetization-modal').classList.add('hidden');
+        }
+
+        async function loadMyMonetizationStatus() {
+            if (!state.user?.id) return;
+            const message = document.getElementById('monetization-status-message');
+            const badge = document.getElementById('monetization-status-badge');
+            if (message) message.textContent = 'A consultar os teus dados...';
+            try {
+                const { data, error } = await supabaseClient.rpc('get_my_monetization_status');
+                if (error) throw error;
+                const row = Array.isArray(data) ? data[0] : data;
+                if (!row) throw new Error('Não foi possível obter o estado da monetização.');
+                const followers = Number(row.followers_count || 0);
+                const views = Number(row.valid_views_count || 0);
+                const active = row.monetization_status === 'active';
+                const suspended = row.monetization_status === 'suspended';
+                document.getElementById('monetization-followers').textContent = followers.toLocaleString('pt-MZ');
+                document.getElementById('monetization-views').textContent = views.toLocaleString('pt-MZ');
+                document.getElementById('monetization-followers-bar').style.width = `${Math.min(100, followers / 500 * 100)}%`;
+                document.getElementById('monetization-views-bar').style.width = `${Math.min(100, views / 5000 * 100)}%`;
+                badge.textContent = active ? 'Ativa' : suspended ? 'Suspensa' : 'Em progresso';
+                badge.className = active
+                    ? 'px-3 py-1 rounded-full text-xs font-extrabold bg-green-100 text-green-700'
+                    : suspended
+                        ? 'px-3 py-1 rounded-full text-xs font-extrabold bg-red-100 text-red-700'
+                        : 'px-3 py-1 rounded-full text-xs font-extrabold bg-orange-100 text-orange-700';
+                message.textContent = active
+                    ? 'Parabéns! A tua conta já está aprovada para monetização.'
+                    : suspended
+                        ? 'A monetização desta conta está suspensa. Contacta o suporte.'
+                        : `Faltam ${Math.max(0, 500 - followers).toLocaleString('pt-MZ')} seguidores e ${Math.max(0, 5000 - views).toLocaleString('pt-MZ')} visualizações válidas para atingir os requisitos.`;
+            } catch (err) {
+                console.error('Estado de monetização:', err);
+                message.textContent = 'Não foi possível carregar os dados. Confirma a ligação e as funções SQL no Supabase.';
+                badge.textContent = 'Erro de consulta';
+                badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-red-100 text-red-700';
+            }
+        }
+
+        function setupMonetizationViewTracking(player, item) {
+            if (monetizationTrackingCleanup) monetizationTrackingCleanup();
+            monetizationTrackingCleanup = null;
+            if (!state.user?.id || !item?.id || item.ownerId === state.user.id || item.type !== 'video') return;
+            let watchedSeconds = 0;
+            let lastTime = null;
+            let submitted = false;
+            const onTimeUpdate = async () => {
+                const currentTime = Number(player.currentTime || 0);
+                if (lastTime !== null) {
+                    const delta = currentTime - lastTime;
+                    if (delta > 0 && delta <= 3.5) watchedSeconds += delta;
+                }
+                lastTime = currentTime;
+                if (watchedSeconds < 30 || submitted) return;
+                submitted = true;
+                player.removeEventListener('timeupdate', onTimeUpdate);
+                try {
+                    const { error } = await supabaseClient.rpc('register_monetization_view', {
+                        p_video_id: item.id,
+                        p_watch_seconds: Math.floor(watchedSeconds)
+                    });
+                    if (error) throw error;
+                    if (!document.getElementById('monetization-modal').classList.contains('hidden')) await loadMyMonetizationStatus();
+                } catch (err) {
+                    console.warn('Não foi possível registar visualização elegível:', err.message || err);
+                }
+            };
+            player.addEventListener('timeupdate', onTimeUpdate);
+            monetizationTrackingCleanup = () => player.removeEventListener('timeupdate', onTimeUpdate);
+        }
+
+        window.openMonetizationModal = openMonetizationModal;
+        window.closeMonetizationModal = closeMonetizationModal;
+        window.loadMyMonetizationStatus = loadMyMonetizationStatus;
+
+        // --- 7. VIDEO PLAYER, QUALITY & FULLSCREEN ---
+        function openMedia(id) {
+            const item = state.media.find(m => m.id === id);
+            if (!item) return;
+
+            if (item.type === 'video') {
+                const audioEl = document.getElementById('global-audio');
+                if (!audioEl.paused) {
+                    audioEl.pause();
+                    updateAudioPlayIcon(false);
+                }
+
+                state.currentVideo = item;
+                const modal = document.getElementById('video-modal');
+                const player = document.getElementById('active-video-player');
+                document.getElementById('player-video-title').textContent = item.title;
+                document.getElementById('player-video-author').textContent = `${item.author} • ${i18n[state.lang].published_on} ${getMediaDateLabel(item)} • ${item.views}`;
+                document.getElementById('current-quality-label').textContent = item.quality;
+                
+                player.src = item.url;
+                modal.classList.remove('hidden');
+                setupMonetizationViewTracking(player, item);
+                player.play().catch(() => {});
+                renderMediaGrid();
+            } else {
+                startAudioPlayback(item);
+            }
+        }
+
+        function closeVideoModal() {
+            if (document.fullscreenElement || document.webkitFullscreenElement) {
+                window.exitFullscreenSafe();
+            }
+            const modal = document.getElementById('video-modal');
+            const player = document.getElementById('active-video-player');
+            if (monetizationTrackingCleanup) {
+                monetizationTrackingCleanup();
+                monetizationTrackingCleanup = null;
+            }
+            player.pause();
+            player.src = '';
+            document.getElementById('quality-dropdown').classList.add('hidden');
+            modal.classList.add('hidden');
+        }
+
+        function setupFullscreenEvents() {
+            const updateFullscreenUI = () => {
+                const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+                const labelTop = document.getElementById('fs-btn-label');
+                const iconTop = document.querySelector('#fullscreen-overlay-btn i');
+                const iconBottom = document.querySelector('#fullscreen-bottom-btn i');
+
+                if (labelTop) {
+                    labelTop.textContent = isFs
+                        ? i18n[state.lang].exit_fullscreen_btn
+                        : i18n[state.lang].fullscreen_btn;
+                }
+                if (iconTop) {
+                    iconTop.className = isFs ? 'fa-solid fa-compress' : 'fa-solid fa-expand';
+                }
+                if (iconBottom) {
+                    iconBottom.className = isFs ? 'fa-solid fa-compress' : 'fa-solid fa-expand';
+                }
+            };
+
+            document.addEventListener('fullscreenchange', updateFullscreenUI);
+            document.addEventListener('webkitfullscreenchange', updateFullscreenUI);
+        }
+
+        function toggleQualityMenu() {
+            document.getElementById('quality-dropdown').classList.toggle('hidden');
+        }
+
+        function changeVideoQuality(newQuality) {
+            document.getElementById('current-quality-label').textContent = newQuality;
+            document.getElementById('quality-dropdown').classList.add('hidden');
+            if (state.currentVideo) {
+                state.currentVideo.quality = newQuality;
+                renderMediaGrid();
+            }
+            const msg = state.lang === 'pt'
+                ? `Qualidade alterada para ${newQuality}`
+                : `Quality switched to ${newQuality}`;
+            showToast(msg);
+        }
+
+        // --- 8. AUDIO / MUSIC PLAYER ---
+        // Tenta obter um URL assinado, que também funciona quando o bucket é privado.
+        async function getPlayableMediaUrl(item) {
+            const bucket = item.storageBucket || (item.type === 'video' ? 'videos' : 'music');
+            const objectPath = getStorageObjectPath(item.url, bucket);
+            if (objectPath) {
+                const { data, error } = await supabaseClient.storage
+                    .from(bucket)
+                    .createSignedUrl(objectPath, 60 * 60);
+                if (!error && data?.signedUrl) return data.signedUrl;
+                console.warn('URL assinado indisponível; a tentar URL guardado:', error?.message);
+            }
+            return item.url;
+        }
+
+        async function startAudioPlayback(item) {
+            state.currentAudio = item;
+            const bar = document.getElementById('audio-player-bar');
+            const audioEl = document.getElementById('global-audio');
+
+            document.getElementById('audio-cover').src = item.thumbnail;
+            document.getElementById('audio-title').textContent = item.title;
+            document.getElementById('audio-author').textContent = `${item.author} • ${i18n[state.lang].published_on} ${getMediaDateLabel(item)}`;
+            document.getElementById('audio-current-time').textContent = '00:00';
+            document.getElementById('audio-duration').textContent = '00:00';
+            document.getElementById('audio-seek').value = 0;
+            updateAudioPlayIcon(false);
+            bar.classList.remove('hidden');
+            audioEl.pause();
+            audioEl.removeAttribute('src');
+            audioEl.load();
+
+            try {
+                const playableUrl = await getPlayableMediaUrl(item);
+                if (state.currentAudio?.id !== item.id) return;
+                audioEl.src = playableUrl;
+                audioEl.load();
+                await audioEl.play();
+                updateAudioPlayIcon(true);
+            } catch (err) {
+                console.error('Erro ao reproduzir música ISAIAS VIMU:', err);
+                updateAudioPlayIcon(false);
+                showToast(state.lang === 'pt'
+                    ? 'Não foi possível reproduzir. Verifica o formato do áudio e as permissões do bucket music.'
+                    : 'Playback failed. Check the audio format and music bucket permissions.');
+            }
+            renderMediaGrid();
+        }
+
+        function toggleAudioPlay() {
+            const audioEl = document.getElementById('global-audio');
+            if (audioEl.paused) {
+                audioEl.play().then(() => updateAudioPlayIcon(true)).catch(err => {
+                    console.error('Não foi possível retomar o áudio:', err);
+                    updateAudioPlayIcon(false);
+                    showToast(state.lang === 'pt' ? 'Não foi possível iniciar a reprodução desta música.' : 'Could not start this audio.');
+                });
+            } else {
+                audioEl.pause();
+                updateAudioPlayIcon(false);
+            }
+        }
+
+        function updateAudioPlayIcon(isPlaying) {
+            const icon = document.getElementById('audio-play-icon');
+            icon.className = isPlaying ? 'fa-solid fa-pause' : 'fa-solid fa-play ml-0.5';
+        }
+
+        function closeAudioPlayer() {
+            const audioEl = document.getElementById('global-audio');
+            audioEl.pause();
+            audioEl.src = '';
+            state.currentAudio = null;
+            document.getElementById('audio-player-bar').classList.add('hidden');
+            renderMediaGrid();
+        }
+
+        function setupAudioEvents() {
+            const audioEl = document.getElementById('global-audio');
+            const seekBar = document.getElementById('audio-seek');
+            const currentTimeEl = document.getElementById('audio-current-time');
+            const durationEl = document.getElementById('audio-duration');
+
+            audioEl.addEventListener('timeupdate', () => {
+                if (!audioEl.duration) return;
+                const progress = (audioEl.currentTime / audioEl.duration) * 100;
+                seekBar.value = progress;
+                currentTimeEl.textContent = formatTime(audioEl.currentTime);
+                durationEl.textContent = formatTime(audioEl.duration);
+            });
+
+            audioEl.addEventListener('ended', () => {
+                if (state.repeatAudio && state.currentAudio) {
+                    audioEl.currentTime = 0;
+                    audioEl.play().then(() => updateAudioPlayIcon(true)).catch(() => updateAudioPlayIcon(false));
+                } else {
+                    updateAudioPlayIcon(false);
+                    playNextFilteredItem();
+                }
+            });
+
+            audioEl.addEventListener('error', () => {
+                updateAudioPlayIcon(false);
+                const code = audioEl.error?.code;
+                console.error('Falha no elemento de áudio. Código:', code, 'URL:', audioEl.currentSrc);
+                if (state.currentAudio) {
+                    const detail = code === 4 ? 'Formato não suportado ou URL inacessível.' : 'O ficheiro não pôde ser carregado.';
+                    showToast(state.lang === 'pt' ? `Erro de áudio: ${detail}` : 'Audio error: file could not be played.');
+                }
+            });
+
+            seekBar.addEventListener('input', () => {
+                if (!audioEl.duration) return;
+                audioEl.currentTime = (seekBar.value / 100) * audioEl.duration;
+            });
+        }
+
+        function toggleAudioRepeat() {
+            state.repeatAudio = !state.repeatAudio;
+            const btn = document.getElementById('audio-repeat-btn');
+            btn.classList.toggle('bg-brand-500', state.repeatAudio);
+            btn.classList.toggle('text-white', state.repeatAudio);
+            btn.classList.toggle('bg-gray-100', !state.repeatAudio);
+            btn.classList.toggle('text-gray-500', !state.repeatAudio);
+            btn.setAttribute('aria-pressed', String(state.repeatAudio));
+            btn.title = state.repeatAudio ? 'Repetição ativada' : 'Repetir música';
+        }
+
+        function toggleAudioQueue() {
+            const panel = document.getElementById('audio-queue-panel');
+            const btn = document.getElementById('audio-queue-btn');
+            const opening = panel.classList.contains('hidden');
+            panel.classList.toggle('hidden', !opening);
+            btn.setAttribute('aria-expanded', String(opening));
+            if (opening) renderAudioQueue();
+        }
+
+        function renderAudioQueue() {
+            const list = document.getElementById('audio-queue-list');
+            if (!list) return;
+            const queue = getOrderedMusicPlaylist();
+            list.innerHTML = '';
+            queue.forEach((item, index) => {
+                const li = document.createElement('li');
+                li.className = `flex items-center gap-2 rounded-lg px-2 py-1.5 ${state.currentAudio?.id === item.id ? 'bg-brand-50' : 'bg-gray-50'}`;
+                const title = document.createElement('button');
+                title.type = 'button'; title.className = 'flex-1 min-w-0 text-left text-xs font-semibold text-gray-800 truncate';
+                title.textContent = `${index + 1}. ${item.title}`;
+                title.onclick = () => openMedia(item.id);
+                const up = document.createElement('button'); up.type = 'button'; up.className = 'px-2 py-1 rounded bg-white text-gray-600'; up.textContent = '↑'; up.disabled = index === 0;
+                up.onclick = () => movePlaylistItem(index, -1);
+                const down = document.createElement('button'); down.type = 'button'; down.className = 'px-2 py-1 rounded bg-white text-gray-600'; down.textContent = '↓'; down.disabled = index === queue.length - 1;
+                down.onclick = () => movePlaylistItem(index, 1);
+                li.append(title, up, down); list.appendChild(li);
+            });
+            if (!queue.length) list.innerHTML = '<li class="text-xs text-gray-500">Ainda não há músicas na fila.</li>';
+        }
+
+        function movePlaylistItem(index, delta) {
+            const queue = getOrderedMusicPlaylist();
+            const target = index + delta;
+            if (target < 0 || target >= queue.length) return;
+            [queue[index], queue[target]] = [queue[target], queue[index]];
+            state.playlistOrder = queue.map(item => item.id);
+            renderAudioQueue();
+        }
+
+        function setAudioVolume(val) {
+            document.getElementById('global-audio').volume = val;
+        }
+
+        function formatTime(secs) {
+            const m = Math.floor(secs / 60);
+            const s = Math.floor(secs % 60);
+            return `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+
+        // --- 9. UPLOAD SYSTEM ---
+        function openUploadModal() {
+            document.getElementById('upload-modal').classList.remove('hidden');
+            if (state.user) {
+                document.getElementById('upload-author').value = state.user.name;
+            }
+        }
+
+        function closeUploadModal() {
+            document.getElementById('upload-modal').classList.add('hidden');
+        }
+
+        function selectUploadType(type) {
+            state.selectedUploadType = type;
+            const btnVid = document.getElementById('type-video-btn');
+            const btnMus = document.getElementById('type-music-btn');
+            const qualContainer = document.getElementById('upload-quality-container');
+            const artworkContainer = document.getElementById('music-artwork-container');
+
+            if (type === 'video') {
+                btnVid.className = "py-3 px-4 rounded-xl border-2 border-brand-500 bg-brand-50 text-brand-600 font-semibold text-sm flex items-center justify-center gap-2 transition";
+                btnMus.className = "py-3 px-4 rounded-xl border-2 border-gray-200 text-gray-600 font-semibold text-sm flex items-center justify-center gap-2 hover:border-brand-300 transition";
+                qualContainer.classList.remove('hidden');
+                artworkContainer.classList.add('hidden');
+            } else {
+                btnMus.className = "py-3 px-4 rounded-xl border-2 border-brand-500 bg-brand-50 text-brand-600 font-semibold text-sm flex items-center justify-center gap-2 transition";
+                btnVid.className = "py-3 px-4 rounded-xl border-2 border-gray-200 text-gray-600 font-semibold text-sm flex items-center justify-center gap-2 hover:border-brand-300 transition";
+                qualContainer.classList.add('hidden');
+                artworkContainer.classList.remove('hidden');
+            }
+        }
+
+        function selectUploadQuality(qual) {
+            state.selectedQuality = qual;
+            ['HD', '2K', '4K'].forEach(q => {
+                const btn = document.getElementById(`qual-btn-${q}`);
+                if (q === qual) {
+                    btn.className = "qual-btn py-2 rounded-xl border-2 border-brand-500 bg-brand-500 text-white font-bold text-sm transition";
+                } else {
+                    btn.className = "qual-btn py-2 rounded-xl border-2 border-gray-200 text-gray-600 font-bold text-sm hover:border-brand-400 transition";
+                }
+            });
+        }
+
+        function handleFileChosen(input) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                document.getElementById('selected-file-name').textContent = file.name;
+                if (file.type.startsWith('audio/')) {
+                    selectUploadType('music');
+                } else if (file.type.startsWith('video/')) {
+                    selectUploadType('video');
+                }
+            }
+        }
+
+        function handleArtworkChosen(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+                showToast('Escolhe uma imagem JPG, PNG ou WebP.'); input.value = ''; return;
+            }
+            if (file.size > 5 * 1024 * 1024) {
+                showToast('A imagem da capa deve ter até 5 MB.'); input.value = ''; return;
+            }
+            state.artworkFile = file;
+            document.getElementById('music-artwork-name').textContent = file.name;
+            const preview = document.getElementById('music-artwork-preview');
+            preview.src = URL.createObjectURL(file);
+            preview.classList.remove('hidden');
+        }
+
+        async function handleUploadSubmit(e) {
+            e.preventDefault();
+            if (!state.user?.id) {
+                showToast(state.lang === 'pt' ? 'Inicia sessão para publicar.' : 'Sign in to publish.');
+                return;
+            }
+            const title = document.getElementById('upload-title').value.trim();
+            const author = document.getElementById('upload-author').value.trim() || state.user.name;
+            const fileInput = document.getElementById('upload-file-input');
+            const file = fileInput.files && fileInput.files[0];
+            if (!title || !file) {
+                showToast(state.lang === 'pt' ? 'Indica o título e escolhe um ficheiro.' : 'Enter a title and choose a file.');
+                return;
+            }
+
+            const expectedPrefix = state.selectedUploadType === 'video' ? 'video/' : 'audio/';
+            if (!file.type.startsWith(expectedPrefix)) {
+                showToast(state.lang === 'pt' ? 'O tipo de ficheiro não corresponde à categoria selecionada.' : 'The file type does not match the selected category.');
+                return;
+            }
+
+            const submitButton = document.querySelector('#upload-form button[type="submit"]');
+            const originalButtonText = submitButton ? submitButton.innerHTML : '';
+            if (submitButton) {
+                submitButton.disabled = true;
+                submitButton.textContent = state.lang === 'pt' ? 'A carregar...' : 'Uploading...';
+            }
+
+            const bucket = state.selectedUploadType === 'video' ? 'videos' : 'music';
+            const filePath = `${state.user.id}/${Date.now()}_${safeStorageFileName(file.name)}`;
+            try {
+                const { error: uploadError } = await supabaseClient.storage
+                    .from(bucket)
+                    .upload(filePath, file, { cacheControl: '3600', upsert: false, contentType: file.type || undefined });
+                if (uploadError) throw uploadError;
+
+                const { data: publicData } = supabaseClient.storage.from(bucket).getPublicUrl(filePath);
+                const contentUrl = publicData?.publicUrl;
+                if (!contentUrl) throw new Error('Não foi possível obter o endereço público do ficheiro.');
+
+                let artworkUrl = null; // Sem capa personalizada: usar o ícone oficial local da plataforma.
+                if (state.selectedUploadType === 'music' && state.artworkFile) {
+                    const artPath = `${state.user.id}/covers/${Date.now()}_${safeStorageFileName(state.artworkFile.name)}`;
+                    const { error: artError } = await supabaseClient.storage.from('music').upload(artPath, state.artworkFile, {
+                        cacheControl: '3600', upsert: false, contentType: state.artworkFile.type
+                    });
+                    if (artError) throw artError;
+                    artworkUrl = supabaseClient.storage.from('music').getPublicUrl(artPath).data?.publicUrl || null;
+                }
+
+                const record = {
+                    owner_id: state.user.id,
+                    title,
+                    description: `Publicado por ${author}`,
+                    media_type: state.selectedUploadType,
+                    content_url: contentUrl,
+                    thumbnail_url: artworkUrl,
+                    category: state.selectedUploadType === 'video' ? state.selectedQuality : 'Música',
+                    status: 'published'
+                };
+                const { data: saved, error: insertError } = await supabaseClient
+                    .from('videos')
+                    .insert(record)
+                    .select('id, owner_id, title, description, media_type, content_url, thumbnail_url, category, status, views, created_at')
+                    .single();
+                if (insertError) {
+                    await supabaseClient.storage.from(bucket).remove([filePath]);
+                    throw insertError;
+                }
+
+                const isVideo = saved.media_type === 'video';
+                state.media.unshift({
+                    id: saved.id,
+                    ownerId: saved.owner_id,
+                    type: isVideo ? 'video' : 'music',
+                    title: saved.title,
+                    description: saved.description || '',
+                    author,
+                    views: state.lang === 'pt' ? '0 visualizações' : '0 views',
+                    uploadedAt: formatUploadDate(saved.created_at ? new Date(saved.created_at) : new Date()),
+                    duration: isVideo ? state.selectedQuality : 'Hi-Fi',
+                    quality: isVideo ? state.selectedQuality : 'Hi-Fi',
+                    thumbnail: saved.thumbnail_url || (isVideo
+                        ? 'https://placehold.co/640x360/FF6B00/FFFFFF?text=ISAIAS%2CVIMU+VIDEO'
+                        : DEFAULT_AUDIO_COVER),
+                    url: contentUrl,
+                    storageBucket: bucket
+                });
+                renderMediaGrid();
+                closeUploadModal();
+                document.getElementById('upload-title').value = '';
+                fileInput.value = '';
+                state.artworkFile = null;
+                document.getElementById('music-artwork-input').value = '';
+                document.getElementById('music-artwork-name').textContent = 'Escolher imagem JPG, PNG ou WebP';
+                document.getElementById('music-artwork-preview').classList.add('hidden');
+                document.getElementById('selected-file-name').textContent = i18n[state.lang].upload_drop_text;
+                showToast(state.lang === 'pt' ? 'Publicado e guardado na nuvem!' : 'Published and saved to cloud!');
+            } catch (err) {
+                console.error('Upload ISAIAS VIMU:', err);
+                showToast(err.message || (state.lang === 'pt' ? 'Falha ao publicar. Verifica o Storage e as políticas RLS.' : 'Upload failed. Check Storage and RLS policies.'));
+            } finally {
+                if (submitButton) {
+                    submitButton.disabled = false;
+                    submitButton.innerHTML = originalButtonText;
+                }
+            }
+        }
+
+        // --- 10. SETTINGS, PROFILE & LANGUAGE (PT / EN) ---
+        function openSettingsModal() {
+            if (!state.user) return;
+            document.getElementById('settings-name-input').value = state.user.name;
+            document.getElementById('settings-bio-input').value = state.user.bio || i18n[state.lang].default_bio;
+            document.getElementById('settings-avatar-preview').src = state.user.avatar || DEFAULT_AVATAR;
+            document.getElementById('settings-cover-preview').src = state.user.cover || DEFAULT_COVER;
+            document.getElementById('settings-new-password').value = '';
+            document.getElementById('settings-confirm-password').value = '';
+            state.tempAvatar = null;
+            state.tempCover = null;
+            updateLanguageButtonsUI(state.lang);
+            document.getElementById('settings-modal').classList.remove('hidden');
+        }
+
+        function closeSettingsModal() {
+            document.getElementById('settings-modal').classList.add('hidden');
+        }
+
+        function previewProfileAvatar(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    state.tempAvatar = e.target.result;
+                    document.getElementById('settings-avatar-preview').src = e.target.result;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function previewProfileCover(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    state.tempCover = e.target.result;
+                    document.getElementById('settings-cover-preview').src = e.target.result;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function changeAppLanguage(lang) {
+            state.lang = lang;
+            localStorage.setItem('isaias_vimu_lang', lang);
+            applyLanguage(lang);
+            updateLanguageButtonsUI(lang);
+            updateProfileUI();
+            renderMediaGrid();
+        }
+
+        function updateLanguageButtonsUI(lang) {
+            const btnPt = document.getElementById('lang-btn-pt');
+            const btnEn = document.getElementById('lang-btn-en');
+            if (lang === 'pt') {
+                btnPt.className = "py-3 px-4 rounded-xl border-2 border-brand-500 bg-brand-50 text-brand-600 font-bold text-sm flex items-center justify-center gap-2 transition";
+                btnEn.className = "py-3 px-4 rounded-xl border-2 border-gray-200 text-gray-600 font-bold text-sm flex items-center justify-center gap-2 hover:border-brand-300 transition";
+            } else {
+                btnEn.className = "py-3 px-4 rounded-xl border-2 border-brand-500 bg-brand-50 text-brand-600 font-bold text-sm flex items-center justify-center gap-2 transition";
+                btnPt.className = "py-3 px-4 rounded-xl border-2 border-gray-200 text-gray-600 font-bold text-sm flex items-center justify-center gap-2 hover:border-brand-300 transition";
+            }
+        }
+
+        function applyLanguage(lang) {
+            const dict = i18n[lang] || i18n.pt;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (dict[key]) el.placeholder = dict[key];
+            });
+        }
+
+        async function saveProfileSettings() {
+            if (!state.user?.id) return;
+            const newName = document.getElementById('settings-name-input').value.trim();
+            const newBio = document.getElementById('settings-bio-input').value.trim();
+            const newPass = document.getElementById('settings-new-password').value;
+            const confirmPass = document.getElementById('settings-confirm-password').value;
+
+            if (newPass || confirmPass) {
+                if (newPass.length < 6) {
+                    showToast(state.lang === 'pt' ? 'A nova palavra-passe deve ter pelo menos 6 caracteres.' : 'New password must be at least 6 characters.');
+                    return;
+                }
+                if (newPass !== confirmPass) {
+                    showToast(state.lang === 'pt' ? 'As palavras-passe não coincidem!' : 'Passwords do not match!');
+                    return;
+                }
+            }
+
+            const updated = {
+                display_name: newName || state.user.name,
+                bio: newBio || i18n[state.lang].default_bio,
+                ...(state.tempAvatar && !state.tempAvatar.startsWith('data:') ? { avatar_url: state.tempAvatar } : {}),
+                ...(state.tempCover && !state.tempCover.startsWith('data:') ? { cover_url: state.tempCover } : {})
+            };
+            try {
+                const { error: profileError } = await supabaseClient.from('profiles').update(updated).eq('id', state.user.id);
+                if (profileError) throw profileError;
+                if (newPass) {
+                    const { error: passwordError } = await supabaseClient.auth.updateUser({ password: newPass });
+                    if (passwordError) throw passwordError;
+                }
+                state.user.name = updated.display_name;
+                state.user.bio = updated.bio;
+                state.user.avatar = updated.avatar_url || state.user.avatar || DEFAULT_AVATAR;
+                state.user.cover = updated.cover_url || state.user.cover || DEFAULT_COVER;
+                state.tempAvatar = null;
+                state.tempCover = null;
+                document.getElementById('settings-new-password').value = '';
+                document.getElementById('settings-confirm-password').value = '';
+                updateProfileUI();
+                closeSettingsModal();
+                showToast(state.lang === 'pt' ? 'Perfil guardado no Supabase!' : 'Profile saved to Supabase!');
+            } catch (err) {
+                showToast(err.message || (state.lang === 'pt' ? 'Não foi possível guardar o perfil.' : 'Could not save profile.'));
+            }
+        }
+
+        // --- 11. MANAGER PROFILE (ORGANIZAR, MUDAR NOME & ELIMINAR) ---
+        function openManagerModal() {
+            state.editingItemId = null;
+            state.confirmDeleteId = null;
+            renderManagerList();
+            document.getElementById('manager-modal').classList.remove('hidden');
+        }
+
+        function closeManagerModal() {
+            state.editingItemId = null;
+            state.confirmDeleteId = null;
+            document.getElementById('manager-modal').classList.add('hidden');
+        }
+
+        function setManagerFilter(type) {
+            state.managerFilter = type;
+            ['all', 'video', 'music'].forEach(t => {
+                const btn = document.getElementById(`mgr-filter-${t}`);
+                if (!btn) return;
+                if (t === type) {
+                    btn.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-brand-500 text-white transition";
+                } else {
+                    btn.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gray-100 text-gray-600 hover:bg-brand-50 transition";
+                }
+            });
+            renderManagerList();
+        }
+
+        function startRenameMedia(id) {
+            state.editingItemId = id;
+            state.confirmDeleteId = null;
+            renderManagerList();
+            setTimeout(() => {
+                const input = document.getElementById(`rename-input-${id}`);
+                if (input) {
+                    input.focus();
+                    input.select();
+                }
+            }, 30);
+        }
+
+        function cancelRenameMedia() {
+            state.editingItemId = null;
+            renderManagerList();
+        }
+
+        async function saveMediaNewName(id) {
+            const input = document.getElementById(`rename-input-${id}`);
+            if (!input) return;
+            const newTitle = input.value.trim();
+            if (!newTitle) {
+                showToast(state.lang === 'pt' ? 'O nome não pode ficar vazio.' : 'Title cannot be empty.');
+                return;
+            }
+            const item = state.media.find(m => m.id === id);
+            if (!item) return;
+            try {
+                if (item.ownerId === state.user?.id) {
+                    const { error } = await supabaseClient.from('videos').update({ title: newTitle }).eq('id', id).eq('owner_id', state.user.id);
+                    if (error) throw error;
+                }
+                item.title = newTitle;
+                if (state.currentVideo && state.currentVideo.id === id) document.getElementById('player-video-title').textContent = newTitle;
+                if (state.currentAudio && state.currentAudio.id === id) document.getElementById('audio-title').textContent = newTitle;
+                state.editingItemId = null;
+                renderManagerList();
+                renderMediaGrid();
+                showToast(state.lang === 'pt' ? 'Nome atualizado!' : 'Title updated!');
+            } catch (err) {
+                showToast(err.message || (state.lang === 'pt' ? 'Não foi possível renomear.' : 'Could not rename.'));
+            }
+        }
+
+        function requestDeleteMedia(id) {
+            state.confirmDeleteId = id;
+            state.editingItemId = null;
+            renderManagerList();
+        }
+
+        function cancelDeleteMedia() {
+            state.confirmDeleteId = null;
+            renderManagerList();
+        }
+
+        async function confirmDeleteMedia(id) {
+            const item = state.media.find(m => m.id === id);
+            if (!item) return;
+            if (item.ownerId !== state.user?.id) {
+                showToast(state.lang === 'pt' ? 'Só podes eliminar os teus próprios conteúdos.' : 'You can only delete your own content.');
+                return;
+            }
+            try {
+                const { error: deleteError } = await supabaseClient.from('videos').delete().eq('id', id).eq('owner_id', state.user.id);
+                if (deleteError) throw deleteError;
+                const bucket = item.storageBucket || (item.type === 'video' ? 'videos' : 'music');
+                const objectPath = getStorageObjectPath(item.url, bucket);
+                if (objectPath) {
+                    const { error: storageError } = await supabaseClient.storage.from(bucket).remove([objectPath]);
+                    if (storageError) console.warn('Não foi possível remover o ficheiro do Storage:', storageError.message);
+                }
+                state.media = state.media.filter(m => m.id !== id);
+                if (state.currentVideo && state.currentVideo.id === id) closeVideoModal();
+                if (state.currentAudio && state.currentAudio.id === id) closeAudioPlayer();
+                state.confirmDeleteId = null;
+                renderManagerList();
+                renderMediaGrid();
+                showToast(state.lang === 'pt' ? 'Conteúdo eliminado!' : 'Content deleted!');
+            } catch (err) {
+                showToast(err.message || (state.lang === 'pt' ? 'Não foi possível eliminar o conteúdo.' : 'Could not delete content.'));
+            }
+        }
+
+        function moveMediaOrder(id, direction) {
+            const index = state.media.findIndex(m => m.id === id);
+            if (index === -1) return;
+            const targetIndex = index + direction;
+            if (targetIndex < 0 || targetIndex >= state.media.length) return;
+
+            const temp = state.media[index];
+            state.media[index] = state.media[targetIndex];
+            state.media[targetIndex] = temp;
+
+            renderManagerList();
+            renderMediaGrid();
+        }
+
+        function renderManagerList() {
+            const listEl = document.getElementById('manager-list');
+            const countBadge = document.getElementById('manager-count-badge');
+            if (!listEl) return;
+
+            const items = state.media.filter(m => m.ownerId === state.user?.id && (state.managerFilter === 'all' || m.type === state.managerFilter));
+            if (countBadge) {
+                countBadge.textContent = `${items.length} ${state.lang === 'pt' ? (items.length === 1 ? 'item' : 'itens') : (items.length === 1 ? 'item' : 'items')}`;
+            }
+
+            if (items.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-10 bg-gray-50 rounded-2xl border border-dashed border-gray-200">
+                        <p class="text-sm font-medium text-gray-500">${i18n[state.lang].manager_empty}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = items.map(item => {
+                const isVideo = item.type === 'video';
+                const isEditing = state.editingItemId === item.id;
+                const isDeleting = state.confirmDeleteId === item.id;
+
+                return `
+                    <div class="p-3.5 rounded-2xl border ${isDeleting ? 'border-red-300 bg-red-50/50' : 'border-gray-100 bg-gray-50/60 hover:border-brand-200'} flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition">
+                        <div class="flex items-center gap-3 min-w-0 flex-1">
+                            <img src="${item.thumbnail}" alt="${item.title}" class="w-16 h-12 rounded-xl object-cover shrink-0 border border-gray-200">
+                            <div class="min-w-0 flex-1">
+                                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold ${isVideo ? 'bg-brand-500 text-white' : 'bg-brand-100 text-brand-600'}">
+                                        ${isVideo ? item.quality : 'ÁUDIO'}
+                                    </span>
+                                    <span class="text-[11px] font-semibold text-gray-600 truncate">${item.author}</span>
+                                    <span class="text-[11px] text-gray-400">• ${getMediaDateLabel(item)}</span>
+                                </div>
+
+                                ${isEditing ? `
+                                    <div class="flex items-center gap-1.5 mt-1">
+                                        <input id="rename-input-${item.id}" type="text" value="${item.title.replace(/"/g, '&quot;')}" onkeydown="if(event.key==='Enter') saveMediaNewName('${item.id}')" class="w-full px-2.5 py-1.5 rounded-lg border border-brand-500 bg-white text-xs font-bold text-gray-900 outline-none">
+                                        <button type="button" onclick="saveMediaNewName('${item.id}')" class="px-2.5 py-1.5 rounded-lg bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold shrink-0">
+                                            <i class="fa-solid fa-check"></i>
+                                        </button>
+                                        <button type="button" onclick="cancelRenameMedia()" class="px-2.5 py-1.5 rounded-lg bg-gray-200 hover:bg-gray-300 text-gray-700 text-xs font-bold shrink-0">
+                                            <i class="fa-solid fa-xmark"></i>
+                                        </button>
+                                    </div>
+                                ` : `
+                                    <h4 class="text-sm font-bold text-gray-900 truncate">${item.title}</h4>
+                                `}
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-end gap-1.5 shrink-0">
+                            ${isDeleting ? `
+                                <span class="text-xs font-bold text-red-600 mr-1">${i18n[state.lang].manager_confirm_delete}</span>
+                                <button type="button" onclick="confirmDeleteMedia('${item.id}')" class="px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition">
+                                    ${state.lang === 'pt' ? 'Sim' : 'Yes'}
+                                </button>
+                                <button type="button" onclick="cancelDeleteMedia()" class="px-3 py-1.5 rounded-xl bg-gray-200 hover:bg-gray-300 text-gray-700 text-xs font-bold transition">
+                                    ${state.lang === 'pt' ? 'Não' : 'No'}
+                                </button>
+                            ` : `
+                                <!-- Organizar Ordem (Subir / Descer) -->
+                                <button type="button" onclick="moveMediaOrder('${item.id}', -1)" class="p-2 rounded-xl bg-white hover:bg-brand-50 text-gray-600 hover:text-brand-600 border border-gray-200 text-xs transition" title="Mover para cima">
+                                    <i class="fa-solid fa-arrow-up"></i>
+                                </button>
+                                <button type="button" onclick="moveMediaOrder('${item.id}', 1)" class="p-2 rounded-xl bg-white hover:bg-brand-50 text-gray-600 hover:text-brand-600 border border-gray-200 text-xs transition" title="Mover para baixo">
+                                    <i class="fa-solid fa-arrow-down"></i>
+                                </button>
+                                <!-- Mudar Nome -->
+                                <button type="button" onclick="startRenameMedia('${item.id}')" class="px-3 py-2 rounded-xl bg-brand-50 hover:bg-brand-500 text-brand-600 hover:text-white text-xs font-bold transition flex items-center gap-1" title="Mudar nome">
+                                    <i class="fa-solid fa-pen"></i>
+                                    <span class="hidden sm:inline">${state.lang === 'pt' ? 'Renomear' : 'Rename'}</span>
+                                </button>
+                                <!-- Eliminar -->
+                                <button type="button" onclick="requestDeleteMedia('${item.id}')" class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-600 text-red-600 hover:text-white text-xs font-bold transition flex items-center gap-1" title="Eliminar">
+                                    <i class="fa-solid fa-trash"></i>
+                                    <span class="hidden sm:inline">${i18n[state.lang].manager_delete_btn}</span>
+                                </button>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.handleUploadSubmit = handleUploadSubmit;
+        window.saveMediaNewName = saveMediaNewName;
+        window.confirmDeleteMedia = confirmDeleteMedia;
+        window.openManagerModal = openManagerModal;
+        window.closeManagerModal = closeManagerModal;
+        window.setManagerFilter = setManagerFilter;
+        window.startRenameMedia = startRenameMedia;
+        window.cancelRenameMedia = cancelRenameMedia;
+        window.saveMediaNewName = saveMediaNewName;
+        window.requestDeleteMedia = requestDeleteMedia;
+        window.cancelDeleteMedia = cancelDeleteMedia;
+        window.confirmDeleteMedia = confirmDeleteMedia;
+        window.moveMediaOrder = moveMediaOrder;
+    </script>
+<script id="iv-navigation-functions">
+function ivSetNavActive(el){document.querySelectorAll('.iv-nav-item').forEach(x=>x.classList.remove('active'));if(el)el.classList.add('active')}
+function ivShowChannel(){const card=document.querySelector('#app-screen main>section:first-child');if(card){card.style.display='block';card.scrollIntoView({behavior:'smooth',block:'start'});}document.querySelectorAll('.iv-nav-item').forEach(x=>x.classList.remove('active'));}
+function ivToggleAccountMenu(){const m=document.getElementById('iv-account-menu');if(!m)return;const opening=m.classList.contains('hidden');m.classList.toggle('hidden');const b=document.getElementById('iv-account-trigger');if(b)b.setAttribute('aria-expanded',String(opening));const a=document.getElementById('header-avatar');const ma=document.getElementById('iv-menu-avatar');const n=document.getElementById('header-user-name');const mn=document.getElementById('iv-menu-name');if(a&&ma)ma.src=a.src;if(n&&mn)mn.textContent=n.textContent||'A tua conta';}
+document.addEventListener('click',function(e){const w=document.querySelector('.iv-account-wrap');const m=document.getElementById('iv-account-menu');if(w&&m&&!w.contains(e.target)){m.classList.add('hidden');const b=document.getElementById('iv-account-trigger');if(b)b.setAttribute('aria-expanded','false');}});
+</script>
+</body>
+</html>
